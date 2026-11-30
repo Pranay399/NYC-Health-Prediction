@@ -1,0 +1,56 @@
+# Raw and processed datasets
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.xlsx
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.feather
+
+# Serialized models and artifacts
+*.pkl
+*.joblib
+*.model
+*.ubj
+*.h5
+*.onnx
+
+# Environment & credentials
+.env
+.env.*
+*.authinfo
+_authinfo
+
+# MLflow local tracking & artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,55 @@
+column_name,dtype,semantic_category,non_null_count,missing_count,missing_pct,unique_count,sample_values,numeric_min,numeric_max,numeric_mean,numeric_median
+OBJECTID,object,identifier/potential leakage,592372,0,0.0,592372,'      592373'; '      592374'; '      592375',,,,
+cen_year,int16,numerical,592372,0,0.0,3,2005; 2005; 2005,0.0,2006.0,1981.843556,2005.0
+tree_dbh,int16,numerical,592372,0,0.0,146,6; 6; 13,-1.0,2100.0,12.833505,11.0
+address,object,text,592372,0,0.0,335628,'1139 57 STREET'; '2220 BERGEN AVENUE'; '2360 BERGEN AVENUE',,,,
+tree_loc,category,categorical,592372,0,0.0,9,'Front'; 'Across'; 'Front',,,,
+pit_type,category,categorical,592369,3,0.0005,3,'Sidewalk Pit'; 'Sidewalk Pit'; 'Continuous Pit',,,,
+soil_lvl,category,categorical,592372,0,0.0,3,'Level'; 'Level'; 'Level',,,,
+status,category,categorical,592372,0,0.0,4,'Good'; 'Good'; 'Good',,,,
+spc_latin,category,categorical,592372,0,0.0,169,'PYRUS CALLERYANA'; 'PLATANUS ACERIFOLIA'; 'ACER PLATANOIDES          CRIMSON KING',,,,
+spc_common,category,categorical,592372,0,0.0,169,"'PEAR, CALLERY'; 'LONDON PLANETREE'; 'MAPLE, NORWAY-CR KNG'",,,,
+vert_other,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+vert_pgrd,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+vert_tgrd,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+vert_wall,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+horz_blck,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+horz_grate,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+horz_plant,category,binary,592372,0,0.0,2,'Yes'; 'No'; 'Yes',,,,
+horz_other,category,binary,592372,0,0.0,2,'No'; 'No'; 'Yes',,,,
+sidw_crack,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+sidw_raise,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+wire_htap,category,binary,592372,0,0.0,2,'No'; 'No'; 'Yes',,,,
+wire_prime,category,binary,592372,0,0.0,2,'Yes'; 'No'; 'Yes',,,,
+wire_2nd,category,binary,592372,0,0.0,2,'No'; 'No'; 'Yes',,,,
+wire_other,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_canopy,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_guard,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_wires,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_paving,category,binary,592372,0,0.0,2,'No'; 'No'; 'Yes',,,,
+inf_outlet,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_shoes,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_lights,category,binary,592372,0,0.0,2,'No'; 'No'; 'No',,,,
+inf_other,category,binary,592372,0,0.0,2,'No'; 'Yes'; 'Yes',,,,
+trunk_dmg,category,categorical,159152,433220,73.1331,3,'Cavity'; 'Trunk Wound'; 'Torn Bark',,,,
+zipcode,int16,geographical,592372,0,0.0,188,11219; 11234; 11234,0.0,11697.0,10786.219556,11218.0
+zip_city,category,geographical,583461,8911,1.5043,52,'Brooklyn'; 'Brooklyn'; 'Brooklyn',,,,
+cb_num,int16,geographical,592372,0,0.0,68,312; 318; 318,0.0,595.0,340.356425,404.0
+borocode,int8,geographical,592372,0,0.0,5,3; 3; 3,1.0,5.0,3.472191,4.0
+boroname,category,geographical,592372,0,0.0,5,'Brooklyn'; 'Brooklyn'; 'Brooklyn',,,,
+cncldist,int8,geographical,592372,0,0.0,52,44; 46; 46,0.0,51.0,29.33223,29.0
+st_assem,int8,geographical,592372,0,0.0,66,48; 59; 59,0.0,87.0,47.046567,46.0
+st_senate,int8,geographical,592372,0,0.0,27,17; 19; 19,0.0,36.0,19.197947,19.0
+nta,category,geographical,568345,24027,4.0561,193,'BK88'; 'BK45'; 'BK45',,,,
+nta_name,category,geographical,568345,24027,4.0561,193,'Borough Park'; 'Georgetown-Marine Park-Bergen Beach-Mill Basin'; 'Georgetown-Marine Park-Bergen Beach-Mill Basin',,,,
+boro_ct,category,geographical,592372,0,0.0,2122,'     3021600'; '     3070600'; '     3070600',,,,
+state,category,geographical,592372,0,0.0,1,'New York'; 'New York'; 'New York',,,,
+latitude,float64,geographical,592372,0,0.0,266315,40.63265321; 40.62008375; 40.61799567,0.0,40.912572,40.08911,40.696155
+longitude,float64,geographical,592372,0,0.0,266841,-74.00024499; -73.9014528; -73.89911096,-74.254886,0.0,-72.82162,-73.908728
+x_sp,int32,geographical,592372,0,0.0,105340,984182; 1011608; 1012259,0.0,1067185.0,964425.872568,1007112.0
+y_sp,int32,geographical,592372,0,0.0,108404,169769; 165205; 164445,0.0,271768.0,185138.760895,191527.0
+objectid_1,int32,identifier/potential leakage,592372,0,0.0,592372,0; 1; 2,0.0,592371.0,296185.5,296185.5
+census tract,category,geographical,592372,0,0.0,1322,'         216'; '         706'; '         706',,,,
+bin,object,identifier/potential leakage,592372,0,0.0,300283,'     3140038'; '     3238037'; '     3238299',,,,
+bbl,object,identifier/potential leakage,592372,0,0.0,291410,'  3056890063'; '  3084440046'; '  3084530066',,,,
+Location 1,object,geographical,592372,0,0.0,268078,"'(40.63265321, -74.00024499)'; '(40.62008375, -73.9014528)'; '(40.61799567, -73.89911096)'",,,,

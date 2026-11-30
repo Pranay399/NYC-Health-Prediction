@@ -1,0 +1,55 @@
+column_name,semantic_category,missing_count,missing_pct,disguised_missing_dot_count,blank_whitespace_count,leading_trailing_ws_count,bom_or_quote_artifact_count,case_variant_count,is_constant,iqr_outlier_count,iqr_outlier_pct,zscore_outlier_count,zscore_outlier_pct,invalid_value_count,invalid_value_notes,leakage_or_id_flag,recommended_action
+OBJECTID,identifier/potential leakage,0,0.0,0,0,592076,296,0,False,0,0.0,0,0.0,0,,identifier,Exclude from model features (ID); Strip whitespace/BOM artifacts
+cen_year,numerical,0,0.0,0,0,0,0,0,False,6943,1.1721,6943,1.1721,6943,"cen_year == 0 or outside {2005, 2006}",,Clean/flag sentinel or out-of-bounds values
+tree_dbh,numerical,0,0.0,0,0,0,0,0,False,9407,1.588,3622,0.6114,2643,negative=1; zero=1542; >60in=1100,,Clean/flag sentinel or out-of-bounds values
+address,text,0,0.0,0,0,0,0,118,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+tree_loc,categorical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+pit_type,categorical,3,0.0005,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Impute or flag missing values
+soil_lvl,categorical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+status,categorical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,target,Retain / standard encoding
+spc_latin,categorical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,4612,species='Unknown Dead' leaks dead status,potential_target_leakage,Handle/group 'Unknown Dead' to prevent leakage; Clean/flag sentinel or out-of-bounds values
+spc_common,categorical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,4612,species='Unknown Dead' leaks dead status,potential_target_leakage,Handle/group 'Unknown Dead' to prevent leakage; Clean/flag sentinel or out-of-bounds values
+vert_other,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+vert_pgrd,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+vert_tgrd,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+vert_wall,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+horz_blck,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+horz_grate,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+horz_plant,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+horz_other,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+sidw_crack,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+sidw_raise,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+wire_htap,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+wire_prime,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+wire_2nd,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+wire_other,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_canopy,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_guard,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_wires,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_paving,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_outlet,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_shoes,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_lights,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+inf_other,binary,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Retain / standard encoding
+trunk_dmg,categorical,433220,73.1331,0,0,0,0,0,False,0,0.0,0,0.0,0,,,High missingness: recode NaN meaning or drop
+zipcode,geographical,0,0.0,0,0,0,0,0,False,8911,1.5043,8911,1.5043,8911,"outside NYC range [10001, 11697] (includes 0)",,Clean/flag sentinel or out-of-bounds values
+zip_city,geographical,8911,1.5043,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Impute or flag missing values
+cb_num,geographical,0,0.0,0,0,0,0,0,False,72614,12.2582,0,0.0,24027,zero/non-positive administrative code (24027),,Clean/flag sentinel or out-of-bounds values
+borocode,geographical,0,0.0,0,0,0,0,0,False,49886,8.4214,0,0.0,0,,,Retain / standard encoding
+boroname,geographical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,99701,numeric code '5' used instead of 'Staten Island',,Clean/flag sentinel or out-of-bounds values
+cncldist,geographical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,24027,zero/non-positive administrative code (24027),,Clean/flag sentinel or out-of-bounds values
+st_assem,geographical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,24028,zero/non-positive administrative code (24028),,Clean/flag sentinel or out-of-bounds values
+st_senate,geographical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,24032,zero/non-positive administrative code (24032),,Clean/flag sentinel or out-of-bounds values
+nta,geographical,24027,4.0561,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Impute or flag missing values
+nta_name,geographical,24027,4.0561,0,0,0,0,0,False,0,0.0,0,0.0,0,,,Impute or flag missing values
+boro_ct,geographical,0,0.0,105310,0,592372,0,0,False,0,0.0,0,0.0,0,,,Convert '.' placeholders to NaN; Strip whitespace/BOM artifacts
+state,geographical,0,0.0,0,0,0,0,0,True,0,0.0,0,0.0,0,constant single-value column,,Drop constant column
+latitude,geographical,0,0.0,0,0,0,0,0,False,8840,1.4923,8840,1.4923,8840,"outside [40.47, 40.95] (includes 0.0)",,Clean/flag sentinel or out-of-bounds values
+longitude,geographical,0,0.0,0,0,0,0,0,False,15114,2.5514,8840,1.4923,8840,"outside [-74.27, -73.68] (includes 0.0)",,Clean/flag sentinel or out-of-bounds values
+x_sp,geographical,0,0.0,0,0,0,0,0,False,27037,4.5642,23993,4.0503,23993,"outside [910000, 1070000] (includes 0)",,Clean/flag sentinel or out-of-bounds values
+y_sp,geographical,0,0.0,0,0,0,0,0,False,23993,4.0503,23993,4.0503,23993,"outside [115000, 275000] (includes 0)",,Clean/flag sentinel or out-of-bounds values
+objectid_1,identifier/potential leakage,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,0,,identifier,Exclude from model features (ID)
+census tract,geographical,0,0.0,22914,0,592372,0,0,False,0,0.0,0,0.0,0,,,Convert '.' placeholders to NaN; Strip whitespace/BOM artifacts
+bin,identifier/potential leakage,0,0.0,49625,0,592372,0,0,False,0,0.0,0,0.0,0,,identifier,Exclude from model features (ID); Convert '.' placeholders to NaN; Strip whitespace/BOM artifacts
+bbl,identifier/potential leakage,0,0.0,49625,0,592372,0,0,False,0,0.0,0,0.0,0,,identifier,Exclude from model features (ID); Convert '.' placeholders to NaN; Strip whitespace/BOM artifacts
+Location 1,geographical,0,0.0,0,0,0,0,0,False,0,0.0,0,0.0,8840,"placeholder '(0, 0)' coordinates",,Clean/flag sentinel or out-of-bounds values

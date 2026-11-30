@@ -1,0 +1,1112 @@
+{
+  "random_state": 42,
+  "n_train": 414660,
+  "n_test": 177712,
+  "n_features": 76,
+  "feature_names": [
+    "tree_dbh",
+    "tree_dbh_group",
+    "trunk_dmg_is_missing",
+    "is_valid_lat_lon",
+    "is_valid_state_plane",
+    "flag_tree_dbh_nonpositive",
+    "flag_tree_dbh_outlier_iqr",
+    "flag_tree_dbh_outlier_zscore",
+    "flag_tree_dbh_capped",
+    "vert_pgrd",
+    "vert_tgrd",
+    "vert_wall",
+    "horz_blck",
+    "horz_grate",
+    "horz_plant",
+    "wire_htap",
+    "wire_prime",
+    "wire_2nd",
+    "sidw_crack",
+    "inf_canopy",
+    "inf_guard",
+    "inf_wires",
+    "inf_paving",
+    "inf_outlet",
+    "inf_shoes",
+    "inf_lights",
+    "vert_infra_count",
+    "horz_infra_count",
+    "wire_issue_count",
+    "sidewalk_issue_count",
+    "infra_issue_count",
+    "has_any_infra_issue",
+    "soil_lvl_ord",
+    "cen_year_is_2006",
+    "cen_year_is_missing",
+    "latitude",
+    "longitude",
+    "dist_nyc_centroid_km",
+    "dist_borough_centroid_km",
+    "dbh_borough_ratio",
+    "spc_latin_token_count",
+    "spc_common_token_count",
+    "spc_is_cultivar",
+    "spc_latin_freq",
+    "spc_genus_freq",
+    "dbh_species_ratio",
+    "spc_latin_grouped_idx",
+    "spc_genus_grouped_idx",
+    "zipcode_freq",
+    "nta_freq",
+    "address_token_count",
+    "address_has_number",
+    "ohe_boroname_Bronx",
+    "ohe_boroname_Brooklyn",
+    "ohe_boroname_Manhattan",
+    "ohe_boroname_Staten_Island",
+    "ohe_tree_loc_Across",
+    "ohe_tree_loc_Adjacent",
+    "ohe_tree_loc_Assigned",
+    "ohe_tree_loc_Median",
+    "ohe_tree_loc_Rear",
+    "ohe_tree_loc_Side",
+    "ohe_tree_loc_Side_Across",
+    "ohe_tree_loc_Side_Median",
+    "ohe_pit_type_Continuous_Pit",
+    "ohe_pit_type_Lawn",
+    "ohe_pit_type_Unknown",
+    "ohe_trunk_dmg_Cavity",
+    "ohe_trunk_dmg_Torn_Bark",
+    "ohe_address_street_type_avenue",
+    "ohe_address_street_type_boulevard",
+    "ohe_address_street_type_drive",
+    "ohe_address_street_type_other",
+    "ohe_address_street_type_parkway",
+    "ohe_address_street_type_place",
+    "ohe_address_street_type_road"
+  ],
+  "target_column": "status_label_enc",
+  "class_mapping": {
+    "0": "Dead",
+    "1": "Excellent",
+    "2": "Good",
+    "3": "Poor"
+  },
+  "primary_metric": "macro_f1",
+  "best_model": {
+    "name": "XGBClassifier",
+    "path": "models/best_model.pkl",
+    "estimator_class": "XGBClassifier",
+    "best_params": {
+      "max_depth": 10,
+      "learning_rate": 0.06,
+      "n_estimators": 278,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "tree_method": "hist",
+      "sample_weight": "balanced"
+    },
+    "test_metrics": {
+      "accuracy": 0.6388651300981363,
+      "macro_precision": 0.49613340838200215,
+      "weighted_precision": 0.7527500130664206,
+      "macro_recall": 0.6707471623322584,
+      "weighted_recall": 0.6388651300981363,
+      "macro_f1": 0.5297530993458262,
+      "weighted_f1": 0.664270677567357,
+      "roc_auc_ovr_macro": 0.8573660193124647,
+      "roc_auc_ovr_weighted": 0.826855839336794,
+      "per_class": {
+        "Dead": {
+          "precision": 0.2704097591492024,
+          "recall": 0.7097701149425287,
+          "f1": 0.3916194790486976,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.5578196724088283,
+          "recall": 0.7749252888439184,
+          "f1": 0.6486891090669136,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8941400557359446,
+          "recall": 0.5925533717383937,
+          "f1": 0.7127571764849745,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.26216414623403317,
+          "recall": 0.6057398738041929,
+          "f1": 0.36594663278271916,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1729,
+          150,
+          231,
+          326
+        ],
+        [
+          1026,
+          32932,
+          5036,
+          3503
+        ],
+        [
+          3107,
+          23690,
+          69945,
+          21298
+        ],
+        [
+          532,
+          2265,
+          3014,
+          8928
+        ]
+      ],
+      "fit_time_sec": 110.30555480008479,
+      "predict_time_sec": 5.843866699957289,
+      "val_macro_f1": 0.5323206439908916,
+      "estimator_class": "XGBClassifier",
+      "best_params": {
+        "max_depth": 10,
+        "learning_rate": 0.06,
+        "n_estimators": 278,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "tree_method": "hist",
+        "sample_weight": "balanced"
+      }
+    }
+  },
+  "second_best_model": {
+    "name": "HistGradientBoostingClassifier",
+    "path": "models/second_best_model.pkl",
+    "estimator_class": "HistGradientBoostingClassifier",
+    "best_params": {
+      "max_leaf_nodes": 127,
+      "learning_rate": 0.08,
+      "min_samples_leaf": 50,
+      "max_iter": 143,
+      "class_weight": "balanced"
+    },
+    "test_metrics": {
+      "accuracy": 0.6118157468263258,
+      "macro_precision": 0.4802411263900163,
+      "weighted_precision": 0.7467405556333624,
+      "macro_recall": 0.6653204361378098,
+      "weighted_recall": 0.6118157468263258,
+      "macro_f1": 0.5070765009879676,
+      "weighted_f1": 0.6413638823711917,
+      "roc_auc_ovr_macro": 0.8495436144471584,
+      "roc_auc_ovr_weighted": 0.816207401456147,
+      "per_class": {
+        "Dead": {
+          "precision": 0.24060556907272235,
+          "recall": 0.7307060755336617,
+          "f1": 0.3620093552979459,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.5515872330876388,
+          "recall": 0.7519118996635057,
+          "f1": 0.6363563946309794,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8909969281567587,
+          "recall": 0.557793968146391,
+          "f1": 0.6860792864325274,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.2377747752429455,
+          "recall": 0.6208698012076803,
+          "f1": 0.343860967590418,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1780,
+          134,
+          203,
+          319
+        ],
+        [
+          1212,
+          31954,
+          5088,
+          4243
+        ],
+        [
+          3775,
+          23650,
+          65842,
+          24773
+        ],
+        [
+          631,
+          2193,
+          2764,
+          9151
+        ]
+      ],
+      "fit_time_sec": 80.89881079993211,
+      "predict_time_sec": 25.21993919997476,
+      "val_macro_f1": 0.5117435099749629,
+      "estimator_class": "HistGradientBoostingClassifier",
+      "best_params": {
+        "max_leaf_nodes": 127,
+        "learning_rate": 0.08,
+        "min_samples_leaf": 50,
+        "max_iter": 143,
+        "class_weight": "balanced"
+      }
+    }
+  },
+  "top2_predictions_npz": "models/top2_test_predictions.npz",
+  "all_models": {
+    "XGBClassifier": {
+      "accuracy": 0.6388651300981363,
+      "macro_precision": 0.49613340838200215,
+      "weighted_precision": 0.7527500130664206,
+      "macro_recall": 0.6707471623322584,
+      "weighted_recall": 0.6388651300981363,
+      "macro_f1": 0.5297530993458262,
+      "weighted_f1": 0.664270677567357,
+      "roc_auc_ovr_macro": 0.8573660193124647,
+      "roc_auc_ovr_weighted": 0.826855839336794,
+      "per_class": {
+        "Dead": {
+          "precision": 0.2704097591492024,
+          "recall": 0.7097701149425287,
+          "f1": 0.3916194790486976,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.5578196724088283,
+          "recall": 0.7749252888439184,
+          "f1": 0.6486891090669136,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8941400557359446,
+          "recall": 0.5925533717383937,
+          "f1": 0.7127571764849745,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.26216414623403317,
+          "recall": 0.6057398738041929,
+          "f1": 0.36594663278271916,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1729,
+          150,
+          231,
+          326
+        ],
+        [
+          1026,
+          32932,
+          5036,
+          3503
+        ],
+        [
+          3107,
+          23690,
+          69945,
+          21298
+        ],
+        [
+          532,
+          2265,
+          3014,
+          8928
+        ]
+      ],
+      "fit_time_sec": 110.30555480008479,
+      "predict_time_sec": 5.843866699957289,
+      "val_macro_f1": 0.5323206439908916,
+      "estimator_class": "XGBClassifier",
+      "best_params": {
+        "max_depth": 10,
+        "learning_rate": 0.06,
+        "n_estimators": 278,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "tree_method": "hist",
+        "sample_weight": "balanced"
+      }
+    },
+    "HistGradientBoostingClassifier": {
+      "accuracy": 0.6118157468263258,
+      "macro_precision": 0.4802411263900163,
+      "weighted_precision": 0.7467405556333624,
+      "macro_recall": 0.6653204361378098,
+      "weighted_recall": 0.6118157468263258,
+      "macro_f1": 0.5070765009879676,
+      "weighted_f1": 0.6413638823711917,
+      "roc_auc_ovr_macro": 0.8495436144471584,
+      "roc_auc_ovr_weighted": 0.816207401456147,
+      "per_class": {
+        "Dead": {
+          "precision": 0.24060556907272235,
+          "recall": 0.7307060755336617,
+          "f1": 0.3620093552979459,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.5515872330876388,
+          "recall": 0.7519118996635057,
+          "f1": 0.6363563946309794,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8909969281567587,
+          "recall": 0.557793968146391,
+          "f1": 0.6860792864325274,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.2377747752429455,
+          "recall": 0.6208698012076803,
+          "f1": 0.343860967590418,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1780,
+          134,
+          203,
+          319
+        ],
+        [
+          1212,
+          31954,
+          5088,
+          4243
+        ],
+        [
+          3775,
+          23650,
+          65842,
+          24773
+        ],
+        [
+          631,
+          2193,
+          2764,
+          9151
+        ]
+      ],
+      "fit_time_sec": 80.89881079993211,
+      "predict_time_sec": 25.21993919997476,
+      "val_macro_f1": 0.5117435099749629,
+      "estimator_class": "HistGradientBoostingClassifier",
+      "best_params": {
+        "max_leaf_nodes": 127,
+        "learning_rate": 0.08,
+        "min_samples_leaf": 50,
+        "max_iter": 143,
+        "class_weight": "balanced"
+      }
+    },
+    "RandomForestClassifier": {
+      "accuracy": 0.5481621950121545,
+      "macro_precision": 0.43901998034372836,
+      "weighted_precision": 0.690000764858167,
+      "macro_recall": 0.6105630594324519,
+      "weighted_recall": 0.5481621950121545,
+      "macro_f1": 0.46063586379645755,
+      "weighted_f1": 0.5743071570060234,
+      "roc_auc_ovr_macro": 0.8005687519635141,
+      "roc_auc_ovr_weighted": 0.7397610353215847,
+      "per_class": {
+        "Dead": {
+          "precision": 0.2369146005509642,
+          "recall": 0.7060755336617406,
+          "f1": 0.3547854785478548,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.443774286957435,
+          "recall": 0.6960020707344048,
+          "f1": 0.5419796972917507,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8454422284057633,
+          "recall": 0.49162995594713654,
+          "f1": 0.6217236890738747,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.22994880546075086,
+          "recall": 0.5485446773865256,
+          "f1": 0.3240545902723502,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1720,
+          166,
+          253,
+          297
+        ],
+        [
+          1552,
+          29578,
+          7168,
+          4199
+        ],
+        [
+          3364,
+          34065,
+          58032,
+          22579
+        ],
+        [
+          624,
+          2842,
+          3188,
+          8085
+        ]
+      ],
+      "fit_time_sec": 548.8853057000088,
+      "predict_time_sec": 3.648239800008014,
+      "val_macro_f1": 0.44294962531578874,
+      "estimator_class": "RandomForestClassifier",
+      "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 15,
+        "n_estimators": 100,
+        "max_features": "sqrt",
+        "max_samples": 0.4,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    "DecisionTreeClassifier": {
+      "accuracy": 0.4932531286576033,
+      "macro_precision": 0.3988808025509653,
+      "weighted_precision": 0.6759686462844644,
+      "macro_recall": 0.5814597135353776,
+      "weighted_recall": 0.4932531286576033,
+      "macro_f1": 0.3984298345881312,
+      "weighted_f1": 0.5269854211054705,
+      "roc_auc_ovr_macro": 0.7501584948144144,
+      "roc_auc_ovr_weighted": 0.7134131655036436,
+      "per_class": {
+        "Dead": {
+          "precision": 0.13307984790874525,
+          "recall": 0.7183908045977011,
+          "f1": 0.22456050301552674,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.43958349892695336,
+          "recall": 0.6506812245570276,
+          "f1": 0.524695926073509,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.8329701172197458,
+          "recall": 0.42742290748898676,
+          "f1": 0.5649515704607805,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.18988974614841678,
+          "recall": 0.529343917497795,
+          "f1": 0.2795113388027084,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1750,
+          180,
+          207,
+          299
+        ],
+        [
+          2430,
+          27652,
+          6850,
+          5565
+        ],
+        [
+          7731,
+          32435,
+          50453,
+          27421
+        ],
+        [
+          1239,
+          2638,
+          3060,
+          7802
+        ]
+      ],
+      "fit_time_sec": 45.91051419998985,
+      "predict_time_sec": 0.10164160002022982,
+      "val_macro_f1": 0.3649988339669979,
+      "estimator_class": "DecisionTreeClassifier",
+      "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      }
+    },
+    "LogisticRegression": {
+      "accuracy": 0.40669172593859726,
+      "macro_precision": 0.3585174823768966,
+      "weighted_precision": 0.6178987126839584,
+      "macro_recall": 0.5399431921860123,
+      "weighted_recall": 0.40669172593859726,
+      "macro_f1": 0.34301507665606457,
+      "weighted_f1": 0.429678726540771,
+      "roc_auc_ovr_macro": 0.7199586892659027,
+      "roc_auc_ovr_weighted": 0.6377715009928467,
+      "per_class": {
+        "Dead": {
+          "precision": 0.12916516082399712,
+          "recall": 0.7335796387520526,
+          "f1": 0.21965460020896072,
+          "support": 2436
+        },
+        "Excellent": {
+          "precision": 0.3598565116826637,
+          "recall": 0.611384333011742,
+          "f1": 0.45305061988875134,
+          "support": 42497
+        },
+        "Good": {
+          "precision": 0.7770639321962959,
+          "recall": 0.3145713317519485,
+          "f1": 0.4478456203829338,
+          "support": 118040
+        },
+        "Poor": {
+          "precision": 0.16798432480462966,
+          "recall": 0.5002374652283058,
+          "f1": 0.25150946614361247,
+          "support": 14739
+        }
+      },
+      "confusion_matrix": [
+        [
+          1787,
+          200,
+          221,
+          228
+        ],
+        [
+          2844,
+          25982,
+          7840,
+          5831
+        ],
+        [
+          8065,
+          42384,
+          37132,
+          30459
+        ],
+        [
+          1139,
+          3635,
+          2592,
+          7373
+        ]
+      ],
+      "fit_time_sec": 11.287243300001137,
+      "predict_time_sec": 0.7402155000017956,
+      "val_macro_f1": 0.34411525335977916,
+      "estimator_class": "Pipeline(ColumnTransformer+StandardScaler+LogisticRegression)",
+      "best_params": {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "solver": "lbfgs"
+      }
+    }
+  },
+  "spatial_cv": {
+    "borough_cv": {
+      "XGBClassifier": {
+        "group_scheme": "boroname (Leave-One-Borough-Out)",
+        "n_splits": 5,
+        "mean_macro_f1": 0.40597752060550907,
+        "std_macro_f1": 0.029465815223469905,
+        "mean_accuracy": 0.5366490823661154,
+        "std_accuracy": 0.05050071725198324,
+        "folds": [
+          {
+            "fold": 1,
+            "held_out_groups": [
+              "Queens"
+            ],
+            "n_val": 168014,
+            "macro_f1": 0.38445745763038824,
+            "accuracy": 0.5559893818372279
+          },
+          {
+            "fold": 2,
+            "held_out_groups": [
+              "Brooklyn"
+            ],
+            "n_val": 99844,
+            "macro_f1": 0.39320988208444274,
+            "accuracy": 0.593405712912143
+          },
+          {
+            "fold": 3,
+            "held_out_groups": [
+              "Staten Island"
+            ],
+            "n_val": 69725,
+            "macro_f1": 0.3704981016012066,
+            "accuracy": 0.572879168160631
+          },
+          {
+            "fold": 4,
+            "held_out_groups": [
+              "Bronx"
+            ],
+            "n_val": 42069,
+            "macro_f1": 0.43750467610417804,
+            "accuracy": 0.5081889277139937
+          },
+          {
+            "fold": 5,
+            "held_out_groups": [
+              "Manhattan"
+            ],
+            "n_val": 35008,
+            "macro_f1": 0.4442174856073296,
+            "accuracy": 0.45278222120658135
+          }
+        ]
+      },
+      "HistGradientBoostingClassifier": {
+        "group_scheme": "boroname (Leave-One-Borough-Out)",
+        "n_splits": 5,
+        "mean_macro_f1": 0.38995397168915646,
+        "std_macro_f1": 0.022884466462842958,
+        "mean_accuracy": 0.48294662505776464,
+        "std_accuracy": 0.05954853978893755,
+        "folds": [
+          {
+            "fold": 1,
+            "held_out_groups": [
+              "Queens"
+            ],
+            "n_val": 168014,
+            "macro_f1": 0.3739325150854061,
+            "accuracy": 0.5388360493768376
+          },
+          {
+            "fold": 2,
+            "held_out_groups": [
+              "Brooklyn"
+            ],
+            "n_val": 99844,
+            "macro_f1": 0.3850181412571673,
+            "accuracy": 0.5596330275229358
+          },
+          {
+            "fold": 3,
+            "held_out_groups": [
+              "Staten Island"
+            ],
+            "n_val": 69725,
+            "macro_f1": 0.3593803045990137,
+            "accuracy": 0.482395123700251
+          },
+          {
+            "fold": 4,
+            "held_out_groups": [
+              "Bronx"
+            ],
+            "n_val": 42069,
+            "macro_f1": 0.4095967125669861,
+            "accuracy": 0.41919227935059067
+          },
+          {
+            "fold": 5,
+            "held_out_groups": [
+              "Manhattan"
+            ],
+            "n_val": 35008,
+            "macro_f1": 0.42184218493720904,
+            "accuracy": 0.4146766453382084
+          }
+        ]
+      }
+    },
+    "nta_cv_best": {
+      "group_scheme": "nta (5-Fold Neighborhood Group CV)",
+      "n_splits": 5,
+      "mean_macro_f1": 0.4312876588853368,
+      "std_macro_f1": 0.015378520706914428,
+      "mean_accuracy": 0.5279556101911937,
+      "std_accuracy": 0.017087366980792704,
+      "folds": [
+        {
+          "fold": 1,
+          "held_out_groups": "39 groups",
+          "n_val": 82693,
+          "macro_f1": 0.4182929621274389,
+          "accuracy": 0.5110106054926051
+        },
+        {
+          "fold": 2,
+          "held_out_groups": "37 groups",
+          "n_val": 83278,
+          "macro_f1": 0.4333284918975655,
+          "accuracy": 0.5425802733014722
+        },
+        {
+          "fold": 3,
+          "held_out_groups": "39 groups",
+          "n_val": 82813,
+          "macro_f1": 0.45195014512900805,
+          "accuracy": 0.5467257556180792
+        },
+        {
+          "fold": 4,
+          "held_out_groups": "38 groups",
+          "n_val": 82868,
+          "macro_f1": 0.41007180218247974,
+          "accuracy": 0.5043804604913839
+        },
+        {
+          "fold": 5,
+          "held_out_groups": "41 groups",
+          "n_val": 83008,
+          "macro_f1": 0.4427948930901918,
+          "accuracy": 0.5350809560524287
+        }
+      ]
+    }
+  },
+  "feature_importance_top20": [
+    {
+      "feature": "spc_latin_token_count",
+      "importance": 0.3093196451663971,
+      "method": "native"
+    },
+    {
+      "feature": "trunk_dmg_is_missing",
+      "importance": 0.05522673949599266,
+      "method": "native"
+    },
+    {
+      "feature": "flag_tree_dbh_nonpositive",
+      "importance": 0.036647189408540726,
+      "method": "native"
+    },
+    {
+      "feature": "spc_latin_grouped_idx",
+      "importance": 0.032887380570173264,
+      "method": "native"
+    },
+    {
+      "feature": "cen_year_is_2006",
+      "importance": 0.025146739557385445,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_trunk_dmg_Cavity",
+      "importance": 0.021139398217201233,
+      "method": "native"
+    },
+    {
+      "feature": "spc_genus_freq",
+      "importance": 0.015777233988046646,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_boroname_Manhattan",
+      "importance": 0.015500790439546108,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_boroname_Staten_Island",
+      "importance": 0.01540857832878828,
+      "method": "native"
+    },
+    {
+      "feature": "spc_common_token_count",
+      "importance": 0.013369235210120678,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_tree_loc_Median",
+      "importance": 0.01181610394269228,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_tree_loc_Assigned",
+      "importance": 0.011622952297329903,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_address_street_type_parkway",
+      "importance": 0.011264481581747532,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_trunk_dmg_Torn_Bark",
+      "importance": 0.010920532047748566,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_boroname_Bronx",
+      "importance": 0.010553508065640926,
+      "method": "native"
+    },
+    {
+      "feature": "spc_genus_grouped_idx",
+      "importance": 0.010552708990871906,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_pit_type_Lawn",
+      "importance": 0.010134226642549038,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_boroname_Brooklyn",
+      "importance": 0.009751318953931332,
+      "method": "native"
+    },
+    {
+      "feature": "ohe_tree_loc_Adjacent",
+      "importance": 0.009178059175610542,
+      "method": "native"
+    },
+    {
+      "feature": "inf_guard",
+      "importance": 0.009132414124906063,
+      "method": "native"
+    }
+  ],
+  "shap": {
+    "model_explained": "XGBClassifier",
+    "sample_size": 2000,
+    "top20_features": [
+      {
+        "feature": "spc_latin_token_count",
+        "mean_abs_shap_total": 0.890313982963562,
+        "mean_abs_shap_Dead": 0.5528620481491089,
+        "mean_abs_shap_Excellent": 0.14717113971710205,
+        "mean_abs_shap_Good": 0.16306275129318237,
+        "mean_abs_shap_Poor": 0.027218034490942955
+      },
+      {
+        "feature": "trunk_dmg_is_missing",
+        "mean_abs_shap_total": 0.824054479598999,
+        "mean_abs_shap_Dead": 0.10675524175167084,
+        "mean_abs_shap_Excellent": 0.3272991478443146,
+        "mean_abs_shap_Good": 0.020503150299191475,
+        "mean_abs_shap_Poor": 0.3694969415664673
+      },
+      {
+        "feature": "cen_year_is_2006",
+        "mean_abs_shap_total": 0.6611009836196899,
+        "mean_abs_shap_Dead": 0.3718405067920685,
+        "mean_abs_shap_Excellent": 0.2377554029226303,
+        "mean_abs_shap_Good": 0.033935874700546265,
+        "mean_abs_shap_Poor": 0.017569201067090034
+      },
+      {
+        "feature": "spc_latin_grouped_idx",
+        "mean_abs_shap_total": 0.5046647787094116,
+        "mean_abs_shap_Dead": 0.24439069628715515,
+        "mean_abs_shap_Excellent": 0.06518590450286865,
+        "mean_abs_shap_Good": 0.08349715173244476,
+        "mean_abs_shap_Poor": 0.11159101128578186
+      },
+      {
+        "feature": "longitude",
+        "mean_abs_shap_total": 0.4696601927280426,
+        "mean_abs_shap_Dead": 0.18192657828330994,
+        "mean_abs_shap_Excellent": 0.11509741842746735,
+        "mean_abs_shap_Good": 0.0856512114405632,
+        "mean_abs_shap_Poor": 0.08698496222496033
+      },
+      {
+        "feature": "dbh_borough_ratio",
+        "mean_abs_shap_total": 0.4176004230976105,
+        "mean_abs_shap_Dead": 0.3039179742336273,
+        "mean_abs_shap_Excellent": 0.030710414052009583,
+        "mean_abs_shap_Good": 0.029063310474157333,
+        "mean_abs_shap_Poor": 0.05390871316194534
+      },
+      {
+        "feature": "latitude",
+        "mean_abs_shap_total": 0.392803430557251,
+        "mean_abs_shap_Dead": 0.13939741253852844,
+        "mean_abs_shap_Excellent": 0.1165006011724472,
+        "mean_abs_shap_Good": 0.08101512491703033,
+        "mean_abs_shap_Poor": 0.055890314280986786
+      },
+      {
+        "feature": "spc_genus_freq",
+        "mean_abs_shap_total": 0.3738163113594055,
+        "mean_abs_shap_Dead": 0.1543576568365097,
+        "mean_abs_shap_Excellent": 0.07761607319116592,
+        "mean_abs_shap_Good": 0.023620422929525375,
+        "mean_abs_shap_Poor": 0.11822213232517242
+      },
+      {
+        "feature": "dist_nyc_centroid_km",
+        "mean_abs_shap_total": 0.3604945242404938,
+        "mean_abs_shap_Dead": 0.11576789617538452,
+        "mean_abs_shap_Excellent": 0.10619782656431198,
+        "mean_abs_shap_Good": 0.08852716535329819,
+        "mean_abs_shap_Poor": 0.05000161752104759
+      },
+      {
+        "feature": "dbh_species_ratio",
+        "mean_abs_shap_total": 0.32419297099113464,
+        "mean_abs_shap_Dead": 0.16281750798225403,
+        "mean_abs_shap_Excellent": 0.04226080700755119,
+        "mean_abs_shap_Good": 0.04183569923043251,
+        "mean_abs_shap_Poor": 0.07727895677089691
+      },
+      {
+        "feature": "ohe_pit_type_Lawn",
+        "mean_abs_shap_total": 0.3039853870868683,
+        "mean_abs_shap_Dead": 0.09757430106401443,
+        "mean_abs_shap_Excellent": 0.04665348678827286,
+        "mean_abs_shap_Good": 0.07741245627403259,
+        "mean_abs_shap_Poor": 0.0823451355099678
+      },
+      {
+        "feature": "dist_borough_centroid_km",
+        "mean_abs_shap_total": 0.303550660610199,
+        "mean_abs_shap_Dead": 0.11335118114948273,
+        "mean_abs_shap_Excellent": 0.0695369765162468,
+        "mean_abs_shap_Good": 0.06588287651538849,
+        "mean_abs_shap_Poor": 0.054779618978500366
+      },
+      {
+        "feature": "spc_latin_freq",
+        "mean_abs_shap_total": 0.278107613325119,
+        "mean_abs_shap_Dead": 0.11395422369241714,
+        "mean_abs_shap_Excellent": 0.07402972877025604,
+        "mean_abs_shap_Good": 0.05191180109977722,
+        "mean_abs_shap_Poor": 0.038211848586797714
+      },
+      {
+        "feature": "zipcode_freq",
+        "mean_abs_shap_total": 0.27206575870513916,
+        "mean_abs_shap_Dead": 0.09316854178905487,
+        "mean_abs_shap_Excellent": 0.07119108736515045,
+        "mean_abs_shap_Good": 0.05642658472061157,
+        "mean_abs_shap_Poor": 0.05127955973148346
+      },
+      {
+        "feature": "nta_freq",
+        "mean_abs_shap_total": 0.24311961233615875,
+        "mean_abs_shap_Dead": 0.08064832538366318,
+        "mean_abs_shap_Excellent": 0.07708802074193954,
+        "mean_abs_shap_Good": 0.043310217559337616,
+        "mean_abs_shap_Poor": 0.04207305982708931
+      },
+      {
+        "feature": "tree_dbh",
+        "mean_abs_shap_total": 0.19115471839904785,
+        "mean_abs_shap_Dead": 0.09475111961364746,
+        "mean_abs_shap_Excellent": 0.018771706148982048,
+        "mean_abs_shap_Good": 0.05027234926819801,
+        "mean_abs_shap_Poor": 0.027359552681446075
+      },
+      {
+        "feature": "infra_issue_count",
+        "mean_abs_shap_total": 0.14758393168449402,
+        "mean_abs_shap_Dead": 0.05907727777957916,
+        "mean_abs_shap_Excellent": 0.04464872181415558,
+        "mean_abs_shap_Good": 0.025454875081777573,
+        "mean_abs_shap_Poor": 0.018403053283691406
+      },
+      {
+        "feature": "spc_genus_grouped_idx",
+        "mean_abs_shap_total": 0.14746788144111633,
+        "mean_abs_shap_Dead": 0.06351116299629211,
+        "mean_abs_shap_Excellent": 0.03090132400393486,
+        "mean_abs_shap_Good": 0.01739475503563881,
+        "mean_abs_shap_Poor": 0.035660646855831146
+      },
+      {
+        "feature": "spc_common_token_count",
+        "mean_abs_shap_total": 0.14312736690044403,
+        "mean_abs_shap_Dead": 0.0988551452755928,
+        "mean_abs_shap_Excellent": 0.021966207772493362,
+        "mean_abs_shap_Good": 0.01637490652501583,
+        "mean_abs_shap_Poor": 0.005931115243583918
+      },
+      {
+        "feature": "wire_issue_count",
+        "mean_abs_shap_total": 0.11694926023483276,
+        "mean_abs_shap_Dead": 0.03698743134737015,
+        "mean_abs_shap_Excellent": 0.053640130907297134,
+        "mean_abs_shap_Good": 0.01255780179053545,
+        "mean_abs_shap_Poor": 0.01376388780772686
+      }
+    ]
+  },
+  "secondary_regression_tree_dbh": {
+    "excluded_dbh_features": [
+      "dbh_borough_ratio",
+      "dbh_species_ratio",
+      "flag_tree_dbh_capped",
+      "flag_tree_dbh_nonpositive",
+      "flag_tree_dbh_outlier_iqr",
+      "flag_tree_dbh_outlier_zscore",
+      "tree_dbh",
+      "tree_dbh_group"
+    ],
+    "n_reg_features": 68,
+    "best_model_name": "HistGradientBoostingRegressor",
+    "models": [
+      {
+        "model": "Ridge",
+        "n_train": 413602,
+        "n_test": 177227,
+        "n_features": 68,
+        "rmse": 7.732841968536377,
+        "mae": 5.744157791137695,
+        "r2": 0.26255089044570923,
+        "fit_time_sec": 1.7354684999445453
+      },
+      {
+        "model": "HistGradientBoostingRegressor",
+        "n_train": 413602,
+        "n_test": 177227,
+        "n_features": 68,
+        "rmse": 6.029220283974093,
+        "mae": 4.276993621768504,
+        "r2": 0.5516924659336455,
+        "fit_time_sec": 75.68018070003018
+      }
+    ]
+  },
+  "visualizations": [
+    "01_model_comparison_and_spatial_cv.png",
+    "02_confusion_matrices_top2.png",
+    "03_multiclass_roc_curves.png",
+    "04_shap_summary_bar.png",
+    "05_shap_beeswarm_dead_and_poor.png",
+    "06_feature_importance_top20.png",
+    "07_secondary_regression_dbh.png"
+  ]
+}

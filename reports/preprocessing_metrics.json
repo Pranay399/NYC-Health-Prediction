@@ -1,0 +1,441 @@
+{
+  "shape_before": {
+    "rows": 592372,
+    "cols": 54,
+    "memory_mb": 230.48
+  },
+  "shape_after": {
+    "rows": 592372,
+    "cols": 62,
+    "memory_mb": 162.07
+  },
+  "sas_dot_conversions": {
+    "boro_ct": 105310,
+    "census tract": 22914,
+    "bin": 49625,
+    "bbl": 49625
+  },
+  "string_normalization": {
+    "objectid_bom_or_quote_rows": 296,
+    "objectid_leading_trailing_ws_rows": 592076,
+    "objectid_unique_after": 592372,
+    "trimmed_or_collapsed_counts": {
+      "address": 71384,
+      "spc_latin": 10630,
+      "boro_ct": 487062,
+      "census tract": 569458,
+      "bin": 542747,
+      "bbl": 542747
+    },
+    "address_unique_before": 335628,
+    "address_unique_after": 335479
+  },
+  "categorical_reconciliation": {
+    "boroname_reconciled_count": 99701,
+    "pit_type_missing_filled": 3,
+    "dropped_constant_columns": [
+      "state"
+    ]
+  },
+  "trunk_damage": {
+    "trunk_dmg_missing_before": 433220,
+    "trunk_dmg_missing_after": 0,
+    "trunk_dmg_counts_after": {
+      "Unknown": 433220,
+      "Trunk Wound": 89061,
+      "Torn Bark": 38731,
+      "Cavity": 31360
+    }
+  },
+  "geographical_and_admin": {
+    "invalid_cen_year_count": 6943,
+    "invalid_lat_lon_count": 8840,
+    "invalid_location_1_count": 8840,
+    "invalid_state_plane_count": 23993,
+    "invalid_zipcode_count": 8911,
+    "invalid_admin_code_counts": {
+      "cb_num": 24027,
+      "cncldist": 24027,
+      "st_assem": 24028,
+      "st_senate": 24032
+    }
+  },
+  "outliers": {
+    "numeric_outliers_before": {
+      "tree_dbh": {
+        "iqr_outlier_count": 9407,
+        "iqr_outlier_pct": 1.588,
+        "iqr_lower": -12.0,
+        "iqr_upper": 36.0,
+        "zscore_outlier_count": 3622,
+        "zscore_outlier_pct": 0.6114
+      },
+      "cen_year": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 2003.5,
+        "iqr_upper": 2007.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "latitude": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 40.432,
+        "iqr_upper": 40.9517,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "longitude": {
+        "iqr_outlier_count": 6443,
+        "iqr_outlier_pct": 1.1041,
+        "iqr_lower": -74.2222,
+        "iqr_upper": -73.5883,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "x_sp": {
+        "iqr_outlier_count": 6384,
+        "iqr_outlier_pct": 1.1232,
+        "iqr_lower": 922917.5,
+        "iqr_upper": 1098121.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "y_sp": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 97198.75,
+        "iqr_upper": 285388.75,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "zipcode": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 8733.0,
+        "iqr_upper": 12949.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "cb_num": {
+        "iqr_outlier_count": 48587,
+        "iqr_outlier_pct": 8.5489,
+        "iqr_lower": 147.0,
+        "iqr_upper": 571.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "cncldist": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -16.0,
+        "iqr_upper": 80.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_assem": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -17.0,
+        "iqr_upper": 111.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_senate": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -1.0,
+        "iqr_upper": 39.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      }
+    },
+    "numeric_outliers_after": {
+      "tree_dbh": {
+        "iqr_outlier_count": 9407,
+        "iqr_outlier_pct": 1.5922,
+        "iqr_lower": -12.0,
+        "iqr_upper": 36.0,
+        "zscore_outlier_count": 6211,
+        "zscore_outlier_pct": 1.0512
+      },
+      "cen_year": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 2003.5,
+        "iqr_upper": 2007.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "latitude": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 40.432,
+        "iqr_upper": 40.9517,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "longitude": {
+        "iqr_outlier_count": 6443,
+        "iqr_outlier_pct": 1.1041,
+        "iqr_lower": -74.2222,
+        "iqr_upper": -73.5883,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "x_sp": {
+        "iqr_outlier_count": 6384,
+        "iqr_outlier_pct": 1.1232,
+        "iqr_lower": 922917.5,
+        "iqr_upper": 1098121.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "y_sp": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 97198.75,
+        "iqr_upper": 285388.75,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "zipcode": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": 8733.0,
+        "iqr_upper": 12949.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "cb_num": {
+        "iqr_outlier_count": 48587,
+        "iqr_outlier_pct": 8.5489,
+        "iqr_lower": 147.0,
+        "iqr_upper": 571.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "cncldist": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -16.0,
+        "iqr_upper": 80.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_assem": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -17.0,
+        "iqr_upper": 111.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_senate": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -1.0,
+        "iqr_upper": 39.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      }
+    },
+    "tree_dbh_details": {
+      "dbh_upper_cap": 60.0,
+      "raw_min": -1.0,
+      "raw_max": 2100.0,
+      "raw_mean": 12.8335,
+      "raw_median": 11.0,
+      "raw_std": 10.3165,
+      "negative_count": 1,
+      "zero_count": 1542,
+      "nonpositive_count": 1543,
+      "gt_60_count": 1100,
+      "gt_100_count": 89,
+      "raw_iqr_stats": {
+        "iqr_outlier_count": 9407,
+        "iqr_outlier_pct": 1.588,
+        "iqr_lower": -12.0,
+        "iqr_upper": 36.0,
+        "zscore_outlier_count": 3622,
+        "zscore_outlier_pct": 0.6114
+      },
+      "clean_min": 1.0,
+      "clean_max": 60.0,
+      "clean_mean": 12.8167,
+      "clean_median": 11.0,
+      "clean_std": 8.9895,
+      "clean_missing_count": 1543,
+      "clean_iqr_stats": {
+        "iqr_outlier_count": 9407,
+        "iqr_outlier_pct": 1.5922,
+        "iqr_lower": -12.0,
+        "iqr_upper": 36.0,
+        "zscore_outlier_count": 6211,
+        "zscore_outlier_pct": 1.0512
+      }
+    },
+    "numeric_outliers_raw": {
+      "tree_dbh": {
+        "iqr_outlier_count": 9407,
+        "iqr_outlier_pct": 1.588,
+        "iqr_lower": -12.0,
+        "iqr_upper": 36.0,
+        "zscore_outlier_count": 3622,
+        "zscore_outlier_pct": 0.6114
+      },
+      "cen_year": {
+        "iqr_outlier_count": 6943,
+        "iqr_outlier_pct": 1.1721,
+        "iqr_lower": 2003.5,
+        "iqr_upper": 2007.5,
+        "zscore_outlier_count": 6943,
+        "zscore_outlier_pct": 1.1721
+      },
+      "latitude": {
+        "iqr_outlier_count": 8840,
+        "iqr_outlier_pct": 1.4923,
+        "iqr_lower": 40.4266,
+        "iqr_upper": 40.9535,
+        "zscore_outlier_count": 8840,
+        "zscore_outlier_pct": 1.4923
+      },
+      "longitude": {
+        "iqr_outlier_count": 15114,
+        "iqr_outlier_pct": 2.5514,
+        "iqr_lower": -74.2247,
+        "iqr_upper": -73.581,
+        "zscore_outlier_count": 8840,
+        "zscore_outlier_pct": 1.4923
+      },
+      "x_sp": {
+        "iqr_outlier_count": 27037,
+        "iqr_outlier_pct": 4.5642,
+        "iqr_lower": 916890.0,
+        "iqr_upper": 1099906.0,
+        "zscore_outlier_count": 23993,
+        "zscore_outlier_pct": 4.0503
+      },
+      "y_sp": {
+        "iqr_outlier_count": 23993,
+        "iqr_outlier_pct": 4.0503,
+        "iqr_lower": 90978.5,
+        "iqr_upper": 287774.5,
+        "zscore_outlier_count": 23993,
+        "zscore_outlier_pct": 4.0503
+      },
+      "zipcode": {
+        "iqr_outlier_count": 8911,
+        "iqr_outlier_pct": 1.5043,
+        "iqr_lower": 8734.5,
+        "iqr_upper": 12946.5,
+        "zscore_outlier_count": 8911,
+        "zscore_outlier_pct": 1.5043
+      },
+      "cb_num": {
+        "iqr_outlier_count": 72614,
+        "iqr_outlier_pct": 12.2582,
+        "iqr_lower": 139.5,
+        "iqr_upper": 575.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "cncldist": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -18.5,
+        "iqr_upper": 81.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_assem": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -18.0,
+        "iqr_upper": 110.0,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      },
+      "st_senate": {
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "iqr_lower": -3.5,
+        "iqr_upper": 40.5,
+        "zscore_outlier_count": 0,
+        "zscore_outlier_pct": 0.0
+      }
+    }
+  },
+  "dtypes": {
+    "binary_columns_converted": [
+      "vert_other",
+      "vert_pgrd",
+      "vert_tgrd",
+      "vert_wall",
+      "horz_blck",
+      "horz_grate",
+      "horz_plant",
+      "horz_other",
+      "sidw_crack",
+      "sidw_raise",
+      "wire_htap",
+      "wire_prime",
+      "wire_2nd",
+      "wire_other",
+      "inf_canopy",
+      "inf_guard",
+      "inf_wires",
+      "inf_paving",
+      "inf_outlet",
+      "inf_shoes",
+      "inf_lights",
+      "inf_other"
+    ],
+    "dtype_counts": {
+      "int8": 30,
+      "category": 11,
+      "Int16": 7,
+      "Int64": 5,
+      "Int32": 3,
+      "object": 2,
+      "float64": 2,
+      "Int8": 1
+    }
+  },
+  "duplicates": {
+    "exact_duplicates_after_normalization": 0,
+    "exact_duplicates_dropped": 0,
+    "near_duplicates_excluding_ids": 35658,
+    "co_located_trees_preserved": true
+  },
+  "target_and_leakage": {
+    "target_missing_count": 0,
+    "target_classes": [
+      "Dead",
+      "Excellent",
+      "Good",
+      "Poor"
+    ],
+    "target_distribution": {
+      "Good": 393464,
+      "Excellent": 141657,
+      "Poor": 49131,
+      "Dead": 8120
+    },
+    "unknown_dead_count": 4612,
+    "unknown_dead_status_dead_count": 4612,
+    "unknown_dead_status_dead_pct": 100.0
+  },
+  "load_metadata": {
+    "file_path": "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\data\\raw\\table_NYC_STREET_TREE_CENSUS_2005.csv",
+    "backend": "pandas",
+    "n_rows": 592372,
+    "n_cols": 54,
+    "raw_memory_mb": 1328.73,
+    "optimized_memory_mb": 230.48,
+    "memory_reduction_pct": 82.65
+  },
+  "output_csv": "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\data\\processed\\cleaned_tree_census.csv",
+  "output_file_size_mb": 189.01
+}

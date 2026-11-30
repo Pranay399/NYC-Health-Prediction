@@ -1,0 +1,1005 @@
+{
+  "dataset_shape": [
+    592372,
+    62
+  ],
+  "descriptive_stats": [
+    {
+      "column": "tree_dbh",
+      "count": 590829,
+      "missing_count": 1543,
+      "mean": 12.816659304130297,
+      "median": 11.0,
+      "mode": 3.0,
+      "variance": 80.81144594670751,
+      "std": 8.989518671581227,
+      "min": 1.0,
+      "q1": 6.0,
+      "q2": 11.0,
+      "q3": 18.0,
+      "iqr": 12.0,
+      "max": 60.0,
+      "skewness": 1.2711956902760038,
+      "kurtosis": 2.2051906010465947
+    },
+    {
+      "column": "latitude",
+      "count": 583532,
+      "missing_count": 8840,
+      "mean": 40.69642498813674,
+      "median": 40.69852081,
+      "mode": 40.69368495,
+      "variance": 0.008108993802127205,
+      "std": 0.0900499517053019,
+      "min": 40.4968977,
+      "q1": 40.62687153,
+      "q2": 40.69852081,
+      "q3": 40.75680359,
+      "iqr": 0.12993205999999446,
+      "max": 40.91257152,
+      "skewness": 0.07258987421159695,
+      "kurtosis": -0.5482394384441514
+    },
+    {
+      "column": "longitude",
+      "count": 583532,
+      "missing_count": 8840,
+      "mean": -73.92480347164681,
+      "median": -73.91084861,
+      "mode": -73.98333916,
+      "variance": 0.01661644867343671,
+      "std": 0.12890480469492482,
+      "min": -74.25488644,
+      "q1": -73.9844589975,
+      "q2": -73.91084861,
+      "q3": -73.82598841000001,
+      "iqr": 0.1584705874999912,
+      "max": -73.70071892,
+      "skewness": -0.5915183983723807,
+      "kurtosis": -0.3115850222855814
+    },
+    {
+      "column": "x_sp",
+      "count": 568379,
+      "missing_count": 23993,
+      "mean": 1005137.2112358127,
+      "median": 1008920.0,
+      "mode": 1032648.0,
+      "variance": 1272376705.8532643,
+      "std": 35670.38976312516,
+      "min": 913371.0,
+      "q1": 988619.0,
+      "q2": 1008920.0,
+      "q3": 1032420.0,
+      "iqr": 43801.0,
+      "max": 1067185.0,
+      "skewness": -0.5911936840338075,
+      "kurtosis": -0.2962704962406111
+    },
+    {
+      "column": "y_sp",
+      "count": 568379,
+      "missing_count": 23993,
+      "mean": 192954.02903520362,
+      "median": 193730.0,
+      "mode": 208809.0,
+      "variance": 1066774261.5051106,
+      "std": 32661.510398404887,
+      "min": 120405.0,
+      "q1": 167770.0,
+      "q2": 193730.0,
+      "q3": 214817.5,
+      "iqr": 47047.5,
+      "max": 271768.0,
+      "skewness": 0.07295287572974722,
+      "kurtosis": -0.5351111231767627
+    },
+    {
+      "column": "cen_year",
+      "count": 585429,
+      "missing_count": 6943,
+      "mean": 2005.3475844209972,
+      "median": 2005.0,
+      "mode": 2005.0,
+      "variance": 0.22676987863401354,
+      "std": 0.4762036104798173,
+      "min": 2005.0,
+      "q1": 2005.0,
+      "q2": 2005.0,
+      "q3": 2006.0,
+      "iqr": 1.0,
+      "max": 2006.0,
+      "skewness": 0.6401299626772473,
+      "kurtosis": -1.5902390636252834
+    },
+    {
+      "column": "zipcode",
+      "count": 583461,
+      "missing_count": 8911,
+      "mean": 10950.953792969882,
+      "median": 11218.0,
+      "mode": 10312.0,
+      "variance": 260668.63828241598,
+      "std": 510.55718414533743,
+      "min": 10001.0,
+      "q1": 10314.0,
+      "q2": 11218.0,
+      "q3": 11368.0,
+      "iqr": 1054.0,
+      "max": 11697.0,
+      "skewness": -0.6139160645796076,
+      "kurtosis": -1.30403020204112
+    },
+    {
+      "column": "cb_num",
+      "count": 568345,
+      "missing_count": 24027,
+      "mean": 354.7451213611451,
+      "median": 405.0,
+      "mode": 503.0,
+      "variance": 12682.533433158884,
+      "std": 112.61675467335614,
+      "min": 101.0,
+      "q1": 306.0,
+      "q2": 405.0,
+      "q3": 412.0,
+      "iqr": 106.0,
+      "max": 595.0,
+      "skewness": -0.7173511718366511,
+      "kurtosis": -0.187923604261234
+    },
+    {
+      "column": "cncldist",
+      "count": 568345,
+      "missing_count": 24027,
+      "mean": 30.572261566478108,
+      "median": 30.0,
+      "mode": 51.0,
+      "variance": 203.2374239960227,
+      "std": 14.256136362844693,
+      "min": 1.0,
+      "q1": 20.0,
+      "q2": 30.0,
+      "q3": 44.0,
+      "iqr": 24.0,
+      "max": 51.0,
+      "skewness": -0.12811628728943464,
+      "kurtosis": -1.0199955638478138
+    },
+    {
+      "column": "st_assem",
+      "count": 568344,
+      "missing_count": 24028,
+      "mean": 49.035564728403926,
+      "median": 48.0,
+      "mode": 62.0,
+      "variance": 346.23170537887285,
+      "std": 18.60730247453598,
+      "min": 23.0,
+      "q1": 31.0,
+      "q2": 48.0,
+      "q3": 63.0,
+      "iqr": 32.0,
+      "max": 87.0,
+      "skewness": 0.24882667060933292,
+      "kurtosis": -1.1410021021110492
+    },
+    {
+      "column": "st_senate",
+      "count": 568340,
+      "missing_count": 24032,
+      "mean": 20.009723053102018,
+      "median": 20.0,
+      "mode": 24.0,
+      "variance": 52.62775961249987,
+      "std": 7.254499266834332,
+      "min": 10.0,
+      "q1": 14.0,
+      "q2": 20.0,
+      "q3": 24.0,
+      "iqr": 10.0,
+      "max": 36.0,
+      "skewness": 0.39121211647159354,
+      "kurtosis": -0.8142067729609539
+    }
+  ],
+  "dbh_by_status": [
+    {
+      "group_col": "status",
+      "group": "Excellent",
+      "count": 141455,
+      "mean": 12.189304018945954,
+      "median": 10.0,
+      "variance": 86.11906921671118,
+      "std": 9.280036056864821,
+      "min": 1.0,
+      "q1": 5.0,
+      "q3": 17.0,
+      "iqr": 12.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "status",
+      "group": "Good",
+      "count": 393236,
+      "mean": 13.120395894577301,
+      "median": 11.0,
+      "variance": 79.50344190310408,
+      "std": 8.916470260316247,
+      "min": 1.0,
+      "q1": 6.0,
+      "q3": 18.0,
+      "iqr": 12.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "status",
+      "group": "Poor",
+      "count": 49082,
+      "mean": 12.887963000692718,
+      "median": 11.0,
+      "variance": 75.67634947415108,
+      "std": 8.699215451645687,
+      "min": 1.0,
+      "q1": 6.0,
+      "q3": 18.0,
+      "iqr": 12.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "status",
+      "group": "Dead",
+      "count": 7056,
+      "mean": 7.970096371882086,
+      "median": 6.0,
+      "variance": 46.49619990566508,
+      "std": 6.818812206364469,
+      "min": 1.0,
+      "q1": 3.0,
+      "q3": 11.0,
+      "iqr": 8.0,
+      "max": 60.0
+    }
+  ],
+  "dbh_by_borough": [
+    {
+      "group_col": "boroname",
+      "group": "Manhattan",
+      "count": 49730,
+      "mean": 8.374080032173739,
+      "median": 7.0,
+      "variance": 27.134750128928232,
+      "std": 5.209102622230458,
+      "min": 1.0,
+      "q1": 5.0,
+      "q3": 11.0,
+      "iqr": 6.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "boroname",
+      "group": "Bronx",
+      "count": 59615,
+      "mean": 12.022880147613856,
+      "median": 10.0,
+      "variance": 62.86974186396911,
+      "std": 7.929044196116522,
+      "min": 1.0,
+      "q1": 6.0,
+      "q3": 16.0,
+      "iqr": 10.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "boroname",
+      "group": "Brooklyn",
+      "count": 142469,
+      "mean": 13.930707732910317,
+      "median": 12.0,
+      "variance": 87.6640645389792,
+      "std": 9.362908978462794,
+      "min": 1.0,
+      "q1": 6.0,
+      "q3": 20.0,
+      "iqr": 14.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "boroname",
+      "group": "Queens",
+      "count": 239513,
+      "mean": 14.092479322625493,
+      "median": 12.0,
+      "variance": 85.6394651750386,
+      "std": 9.254159344588713,
+      "min": 1.0,
+      "q1": 7.0,
+      "q3": 20.0,
+      "iqr": 13.0,
+      "max": 60.0
+    },
+    {
+      "group_col": "boroname",
+      "group": "Staten Island",
+      "count": 99502,
+      "mean": 10.846425197483468,
+      "median": 8.0,
+      "variance": 77.13866416862889,
+      "std": 8.782861957735012,
+      "min": 1.0,
+      "q1": 5.0,
+      "q3": 14.0,
+      "iqr": 9.0,
+      "max": 60.0
+    }
+  ],
+  "normality": [
+    {
+      "variable": "tree_dbh",
+      "n": 590829,
+      "skewness": 1.2711956902760038,
+      "excess_kurtosis": 2.2051906010465965,
+      "dagostino_k2": 129045.86280458991,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.8959084674160217,
+      "shapiro_p": 6.904361257544034e-50,
+      "ks_stat": 0.11996257855998077,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (right-skewed, skewness=1.271, excess kurtosis=2.205); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    },
+    {
+      "variable": "latitude",
+      "n": 583532,
+      "skewness": 0.07258987421159696,
+      "excess_kurtosis": -0.5482394384441514,
+      "dagostino_k2": 15014.208549162307,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.988311361349808,
+      "shapiro_p": 6.146008730885373e-20,
+      "ks_stat": 0.03541937582466981,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (near-symmetric, skewness=0.073, excess kurtosis=-0.548); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    },
+    {
+      "variable": "longitude",
+      "n": 583532,
+      "skewness": -0.5915183983723808,
+      "excess_kurtosis": -0.3115850222855805,
+      "dagostino_k2": 32679.67112972164,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.9535653961152342,
+      "shapiro_p": 3.5390225829627434e-37,
+      "ks_stat": 0.07259998362075193,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (left-skewed, skewness=-0.592, excess kurtosis=-0.312); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    },
+    {
+      "variable": "x_sp",
+      "n": 568379,
+      "skewness": -0.5911936840338075,
+      "excess_kurtosis": -0.2962704962406111,
+      "dagostino_k2": 31434.717859839573,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.9523814357668415,
+      "shapiro_p": 1.5196298052917035e-37,
+      "ks_stat": 0.07303809919913351,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (left-skewed, skewness=-0.591, excess kurtosis=-0.296); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    },
+    {
+      "variable": "y_sp",
+      "n": 568379,
+      "skewness": 0.07295287572974724,
+      "excess_kurtosis": -0.5351111231767627,
+      "dagostino_k2": 13683.300404172332,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.9888491321898351,
+      "shapiro_p": 1.895456103590087e-19,
+      "ks_stat": 0.03517264481088944,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (near-symmetric, skewness=0.073, excess kurtosis=-0.535); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    },
+    {
+      "variable": "log1p_tree_dbh",
+      "n": 590829,
+      "skewness": -0.18253804969349097,
+      "excess_kurtosis": -0.6210616666331439,
+      "dagostino_k2": 24507.07484885711,
+      "dagostino_p": 0.0,
+      "shapiro_n": 5000,
+      "shapiro_w": 0.9862967530580515,
+      "shapiro_p": 1.2268943714265775e-21,
+      "ks_stat": 0.05564216848747522,
+      "ks_p": 0.0,
+      "is_normal": false,
+      "conclusion": "Non-normal (near-symmetric, skewness=-0.183, excess kurtosis=-0.621); normality rejected, so non-parametric tests and robust intervals are required alongside Welch t-tests."
+    }
+  ],
+  "status_distribution": [
+    {
+      "status": "Excellent",
+      "count": 141657,
+      "proportion": 0.23913520558027726,
+      "percentage": 23.913520558027727
+    },
+    {
+      "status": "Good",
+      "count": 393464,
+      "proportion": 0.6642177550593208,
+      "percentage": 66.42177550593208
+    },
+    {
+      "status": "Poor",
+      "count": 49131,
+      "proportion": 0.08293943670531355,
+      "percentage": 8.293943670531355
+    },
+    {
+      "status": "Dead",
+      "count": 8120,
+      "proportion": 0.013707602655088356,
+      "percentage": 1.3707602655088356
+    }
+  ],
+  "confidence_intervals": [
+    {
+      "scope": "Citywide",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 590829,
+      "estimate": 12.816659304130297,
+      "std": 8.989518671581227,
+      "se": 0.011695143011562246,
+      "ci_lower": 12.79373719807558,
+      "ci_upper": 12.839581410185016
+    },
+    {
+      "scope": "Status: Excellent",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 141455,
+      "estimate": 12.189304018945954,
+      "std": 9.280036056864821,
+      "se": 0.024674054071135838,
+      "ci_lower": 12.140943347811278,
+      "ci_upper": 12.23766469008063
+    },
+    {
+      "scope": "Status: Good",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 393236,
+      "estimate": 13.120395894577301,
+      "std": 8.916470260316247,
+      "se": 0.014218910823785336,
+      "ci_lower": 13.092527255684525,
+      "ci_upper": 13.148264533470078
+    },
+    {
+      "scope": "Status: Poor",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 49082,
+      "estimate": 12.887963000692718,
+      "std": 8.699215451645687,
+      "se": 0.03926620788388976,
+      "ci_lower": 12.81100074949979,
+      "ci_upper": 12.964925251885646
+    },
+    {
+      "scope": "Status: Dead",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 7056,
+      "estimate": 7.970096371882086,
+      "std": 6.818812206364469,
+      "se": 0.0811763357900532,
+      "ci_lower": 7.810966376873659,
+      "ci_upper": 8.129226366890514
+    },
+    {
+      "scope": "Borough: Manhattan",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 49730,
+      "estimate": 8.374080032173739,
+      "std": 5.209102622230458,
+      "se": 0.023358969722520984,
+      "ci_lower": 8.328296178459146,
+      "ci_upper": 8.419863885888331
+    },
+    {
+      "scope": "Borough: Bronx",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 59615,
+      "estimate": 12.022880147613856,
+      "std": 7.929044196116522,
+      "se": 0.03247454421864389,
+      "ci_lower": 11.95922991821767,
+      "ci_upper": 12.086530377010043
+    },
+    {
+      "scope": "Borough: Brooklyn",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 142469,
+      "estimate": 13.930707732910317,
+      "std": 9.362908978462794,
+      "se": 0.024805650101647595,
+      "ci_lower": 13.88208913904929,
+      "ci_upper": 13.979326326771345
+    },
+    {
+      "scope": "Borough: Queens",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 239513,
+      "estimate": 14.092479322625493,
+      "std": 9.254159344588713,
+      "se": 0.018909168329817688,
+      "ci_lower": 14.055417846432713,
+      "ci_upper": 14.129540798818274
+    },
+    {
+      "scope": "Borough: Staten Island",
+      "metric": "Mean tree_dbh (inches)",
+      "method": "Student-t CI",
+      "n": 99502,
+      "estimate": 10.846425197483468,
+      "std": 8.782861957735012,
+      "se": 0.027843264420804738,
+      "ci_lower": 10.791852738168462,
+      "ci_upper": 10.900997656798474
+    },
+    {
+      "scope": "Citywide",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 592372,
+      "estimate": 0.08293943670531355,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.08223982587362867,
+      "ci_upper": 0.08364445667379135
+    },
+    {
+      "scope": "Citywide",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 592372,
+      "estimate": 0.013707602655088356,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.013414643062330917,
+      "ci_upper": 0.014006869298500048
+    },
+    {
+      "scope": "Citywide",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 592372,
+      "estimate": 0.0966470393604019,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.09589720952001443,
+      "ci_upper": 0.09740210055453496
+    },
+    {
+      "scope": "Citywide",
+      "metric": "Proportion Healthy (Excellent + Good)",
+      "method": "Wilson score CI",
+      "n": 592372,
+      "estimate": 0.9033529606395981,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.9025978994454651,
+      "ci_upper": 0.9041027904799857
+    },
+    {
+      "scope": "Borough: Manhattan",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 49886,
+      "estimate": 0.09924628152186986,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.09665333007505907,
+      "ci_upper": 0.10190094809391491
+    },
+    {
+      "scope": "Borough: Manhattan",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 49886,
+      "estimate": 0.013290301888305336,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.012322222627151831,
+      "ci_upper": 0.014333333292350366
+    },
+    {
+      "scope": "Borough: Manhattan",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 49886,
+      "estimate": 0.1125365834101752,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.10979316615181256,
+      "ci_upper": 0.11533966911870053
+    },
+    {
+      "scope": "Borough: Bronx",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 59925,
+      "estimate": 0.10070921985815603,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.09832524569188969,
+      "ci_upper": 0.10314438337005494
+    },
+    {
+      "scope": "Borough: Bronx",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 59925,
+      "estimate": 0.019457655402586566,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.018382147954393677,
+      "ci_upper": 0.02059476870143282
+    },
+    {
+      "scope": "Borough: Bronx",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 59925,
+      "estimate": 0.1201668752607426,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.11758781800929459,
+      "ci_upper": 0.12279462737335937
+    },
+    {
+      "scope": "Borough: Brooklyn",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 142852,
+      "estimate": 0.08024388877999608,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.07884635671608849,
+      "ci_upper": 0.08166399571097972
+    },
+    {
+      "scope": "Borough: Brooklyn",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 142852,
+      "estimate": 0.01071038557388066,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.010189599348280213,
+      "ci_upper": 0.011257486241873059
+    },
+    {
+      "scope": "Borough: Brooklyn",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 142852,
+      "estimate": 0.09095427435387674,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.08947414440272151,
+      "ci_upper": 0.09245640315778873
+    },
+    {
+      "scope": "Borough: Queens",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 240008,
+      "estimate": 0.091217792740242,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.09007245220322281,
+      "ci_upper": 0.09237621863176933
+    },
+    {
+      "scope": "Borough: Queens",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 240008,
+      "estimate": 0.014520349321689278,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.014049487976541803,
+      "ci_upper": 0.015006751150798128
+    },
+    {
+      "scope": "Borough: Queens",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 240008,
+      "estimate": 0.10573814206193127,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.10451422418441111,
+      "ci_upper": 0.1069746804891929
+    },
+    {
+      "scope": "Borough: Staten Island",
+      "metric": "Proportion Poor",
+      "method": "Wilson score CI",
+      "n": 99701,
+      "estimate": 0.04803362052537086,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.04672360653986763,
+      "ci_upper": 0.04937846151043974
+    },
+    {
+      "scope": "Borough: Staten Island",
+      "metric": "Proportion Dead",
+      "method": "Wilson score CI",
+      "n": 99701,
+      "estimate": 0.012798266817785177,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.012119085766528325,
+      "ci_upper": 0.013514989985713731
+    },
+    {
+      "scope": "Borough: Staten Island",
+      "metric": "Proportion Unhealthy (Poor + Dead)",
+      "method": "Wilson score CI",
+      "n": 99701,
+      "estimate": 0.06083188734315604,
+      "std": NaN,
+      "se": NaN,
+      "ci_lower": 0.05936507554002948,
+      "ci_upper": 0.06233253995472178
+    }
+  ],
+  "top_dbh_pearson": [
+    {
+      "feature": "inf_paving",
+      "correlation": 0.2412407627102839
+    },
+    {
+      "feature": "sidw_raise",
+      "correlation": 0.2328114720500843
+    },
+    {
+      "feature": "horz_blck",
+      "correlation": -0.20022154569741946
+    },
+    {
+      "feature": "longitude",
+      "correlation": 0.15363311727098009
+    },
+    {
+      "feature": "x_sp",
+      "correlation": 0.15107052216445174
+    },
+    {
+      "feature": "wire_htap",
+      "correlation": 0.1479003927336935
+    },
+    {
+      "feature": "sidw_crack",
+      "correlation": 0.11574630767698135
+    },
+    {
+      "feature": "vert_pgrd",
+      "correlation": -0.09648207908415245
+    }
+  ],
+  "top_dbh_spearman": [
+    {
+      "feature": "sidw_raise",
+      "correlation": 0.25778380876212686
+    },
+    {
+      "feature": "inf_paving",
+      "correlation": 0.23403273990822354
+    },
+    {
+      "feature": "horz_blck",
+      "correlation": -0.209833243074069
+    },
+    {
+      "feature": "longitude",
+      "correlation": 0.1700269124825905
+    },
+    {
+      "feature": "x_sp",
+      "correlation": 0.1677724006296401
+    },
+    {
+      "feature": "wire_htap",
+      "correlation": 0.15515690572826876
+    },
+    {
+      "feature": "sidw_crack",
+      "correlation": 0.1210982208078101
+    },
+    {
+      "feature": "vert_pgrd",
+      "correlation": -0.09629395496869012
+    }
+  ],
+  "top_unhealthy_pearson": [
+    {
+      "feature": "is_dead",
+      "correlation": 0.36042289407065103
+    },
+    {
+      "feature": "trunk_dmg_is_missing",
+      "correlation": -0.13835526527657385
+    },
+    {
+      "feature": "y_sp",
+      "correlation": 0.05471517176291582
+    },
+    {
+      "feature": "latitude",
+      "correlation": 0.05332214743219318
+    },
+    {
+      "feature": "x_sp",
+      "correlation": 0.05112581916226006
+    },
+    {
+      "feature": "longitude",
+      "correlation": 0.04943777866986976
+    },
+    {
+      "feature": "tree_dbh",
+      "correlation": -0.019710095546547984
+    },
+    {
+      "feature": "horz_grate",
+      "correlation": 0.017059535772659364
+    }
+  ],
+  "top_unhealthy_spearman": [
+    {
+      "feature": "is_dead",
+      "correlation": 0.36042289407363387
+    },
+    {
+      "feature": "trunk_dmg_is_missing",
+      "correlation": -0.13835526527772427
+    },
+    {
+      "feature": "y_sp",
+      "correlation": 0.052846104291072324
+    },
+    {
+      "feature": "latitude",
+      "correlation": 0.05153297423989282
+    },
+    {
+      "feature": "x_sp",
+      "correlation": 0.04415480454209534
+    },
+    {
+      "feature": "longitude",
+      "correlation": 0.04247589013786377
+    },
+    {
+      "feature": "tree_dbh",
+      "correlation": -0.017707320992364748
+    },
+    {
+      "feature": "horz_grate",
+      "correlation": 0.0170595357728008
+    }
+  ],
+  "ols_longitude": {
+    "metrics": {
+      "target": "tree_dbh",
+      "predictor": "longitude",
+      "n_obs": 582032,
+      "r_squared": 0.023603134722343877,
+      "adj_r_squared": 0.023601457150972505,
+      "f_statistic": 14069.824464808427,
+      "f_pvalue": 0.0,
+      "rmse": 8.878454721669357,
+      "aic": 4193621.45485021,
+      "bic": 4193644.003411626,
+      "durbin_watson": 1.4736731968745067,
+      "breusch_pagan_lm": 554.6549190247562,
+      "breusch_pagan_pvalue": 1.2228235085039307e-122,
+      "breusch_pagan_f": 555.1820810405089,
+      "breusch_pagan_fpvalue": 1.07239400772764e-122,
+      "resid_mean": -3.563427390501972e-13,
+      "resid_std": 8.878462348798244,
+      "resid_skewness": 1.2906589262845287,
+      "resid_excess_kurtosis": 2.4735217779658045
+    },
+    "coefficients": [
+      {
+        "term": "intercept",
+        "coef": 804.1590990965213,
+        "std_err": 6.671484676439827,
+        "t_stat": 120.53675277654284,
+        "p_value": 0.0,
+        "ci_lower_95": 791.0832022152133,
+        "ci_upper_95": 817.2349959778294
+      },
+      {
+        "term": "longitude",
+        "coef": 10.704738492443537,
+        "std_err": 0.09024678155088985,
+        "t_stat": 118.61629089129536,
+        "p_value": 0.0,
+        "ci_lower_95": 10.527857683049383,
+        "ci_upper_95": 10.881619301837691
+      }
+    ]
+  },
+  "ols_latitude": {
+    "metrics": {
+      "target": "tree_dbh",
+      "predictor": "latitude",
+      "n_obs": 582032,
+      "r_squared": 7.562682842254809e-05,
+      "adj_r_squared": 7.390883386348968e-05,
+      "f_statistic": 44.02041207092281,
+      "f_pvalue": 3.2525198036210474e-11,
+      "rmse": 8.98478673844104,
+      "aic": 4207479.940166097,
+      "bic": 4207502.488727513,
+      "durbin_watson": 1.4434804464939357,
+      "breusch_pagan_lm": 420.73244173324827,
+      "breusch_pagan_pvalue": 1.6905265209314963e-93,
+      "breusch_pagan_f": 421.0353490744177,
+      "breusch_pagan_fpvalue": 1.5678354232078643e-93,
+      "resid_mean": 2.74398568395237e-13,
+      "resid_std": 8.984794456915553,
+      "resid_skewness": 1.2733979944648253,
+      "resid_excess_kurtosis": 2.2109850306049053
+    },
+    "coefficients": [
+      {
+        "term": "intercept",
+        "coef": -22.510182421690825,
+        "std_err": 5.3240291570913705,
+        "t_stat": -4.22803515110511,
+        "p_value": 2.35776879585749e-05,
+        "ci_lower_95": -32.94510952225857,
+        "ci_upper_95": -12.075255321123079
+      },
+      {
+        "term": "latitude",
+        "coef": 0.8679820004361463,
+        "std_err": 0.13082286846463032,
+        "t_stat": 6.634788020038076,
+        "p_value": 3.252519805397494e-11,
+        "ci_lower_95": 0.6115733566748153,
+        "ci_upper_95": 1.1243906441974771
+      }
+    ]
+  },
+  "visualizations": [
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\01_tree_dbh_distribution.png",
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\02_dbh_by_health_and_damage.png",
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\03_borough_health_proportions_ci.png",
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\04_correlation_heatmaps.png",
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\05_ols_regression_diagnostics.png",
+    "C:\\Users\\prana\\.gemini\\antigravity\\scratch\\NYC-Street-Tree-Health-Prediction\\reports\\statistical_visualizations\\06_chi_square_cramers_v_summary.png"
+  ]
+}

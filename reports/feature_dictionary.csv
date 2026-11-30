@@ -1,0 +1,81 @@
+column_name,role,dtype,scaled_by,source_fields,vif,mutual_info_train,extra_trees_importance_train,description
+tree_dbh,feature,float32,standard,engineered / imputed numerical,61.944,0.007739,0.010915,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+tree_dbh_group,feature,int8,none,engineered / imputed numerical,8.1571,0.004331,0.015091,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+trunk_dmg_is_missing,feature,int8,none,trunk_dmg_is_missing,1.6351,0.024014,0.078432,Non-destructive data quality / missingness indicator.
+is_valid_lat_lon,feature,int8,none,is_valid_lat_lon,5.1566,0.000135,0.000606,Non-destructive data quality / missingness indicator.
+is_valid_state_plane,feature,int8,none,is_valid_state_plane,1.8536,8.9e-05,0.002396,Non-destructive data quality / missingness indicator.
+flag_tree_dbh_nonpositive,feature,int8,none,flag_tree_dbh_nonpositive,1.041,0.006438,0.027712,Non-destructive data quality / missingness indicator.
+flag_tree_dbh_outlier_iqr,feature,int8,none,flag_tree_dbh_outlier_iqr,1.8188,0.000127,0.001355,Non-destructive data quality / missingness indicator.
+flag_tree_dbh_outlier_zscore,feature,int8,none,flag_tree_dbh_outlier_zscore,2.1439,0.000228,0.000317,Non-destructive data quality / missingness indicator.
+flag_tree_dbh_capped,feature,int8,none,flag_tree_dbh_capped,1.4779,0.000249,7.3e-05,Non-destructive data quality / missingness indicator.
+vert_pgrd,feature,int8,none,vert_pgrd,3.8956,0.000694,0.001876,Cleaned binary infrastructure/site condition flag (0/1).
+vert_tgrd,feature,int8,none,vert_tgrd,1.7124,0.0002,0.001365,Cleaned binary infrastructure/site condition flag (0/1).
+vert_wall,feature,int8,none,vert_wall,1.9036,0.000506,0.00059,Cleaned binary infrastructure/site condition flag (0/1).
+horz_blck,feature,int8,none,horz_blck,6.7063,0.00044,0.005969,Cleaned binary infrastructure/site condition flag (0/1).
+horz_grate,feature,int8,none,horz_grate,1.4794,9.3e-05,0.000408,Cleaned binary infrastructure/site condition flag (0/1).
+horz_plant,feature,int8,none,horz_plant,3.7249,0.002036,0.005414,Cleaned binary infrastructure/site condition flag (0/1).
+wire_htap,feature,int8,none,wire_htap,3.6533,0.003361,0.007675,Cleaned binary infrastructure/site condition flag (0/1).
+wire_prime,feature,int8,none,wire_prime,4.1167,0.000897,0.005199,Cleaned binary infrastructure/site condition flag (0/1).
+wire_2nd,feature,int8,none,wire_2nd,6.996,0.001517,0.005155,Cleaned binary infrastructure/site condition flag (0/1).
+sidw_crack,feature,int8,none,sidw_crack,3.2839,0.001384,0.005195,Cleaned binary infrastructure/site condition flag (0/1).
+inf_canopy,feature,int8,none,inf_canopy,1.324,0.000271,0.000462,Cleaned binary infrastructure/site condition flag (0/1).
+inf_guard,feature,int8,none,inf_guard,1.2081,8.2e-05,0.000304,Cleaned binary infrastructure/site condition flag (0/1).
+inf_wires,feature,int8,none,inf_wires,1.5835,0.00017,0.00131,Cleaned binary infrastructure/site condition flag (0/1).
+inf_paving,feature,int8,none,inf_paving,2.8113,0.001122,0.004143,Cleaned binary infrastructure/site condition flag (0/1).
+inf_outlet,feature,int8,none,inf_outlet,1.1243,1.5e-05,3.1e-05,Cleaned binary infrastructure/site condition flag (0/1).
+inf_shoes,feature,int8,none,inf_shoes,1.0162,3.6e-05,0.0,Cleaned binary infrastructure/site condition flag (0/1).
+inf_lights,feature,int8,none,inf_lights,1.1365,3.7e-05,9.4e-05,Cleaned binary infrastructure/site condition flag (0/1).
+vert_infra_count,feature,float32,standard,binary infrastructure / text tokens,9.6804,0.001968,0.002524,Engineered aggregate count or presence indicator.
+horz_infra_count,feature,float32,standard,binary infrastructure / text tokens,16.4778,0.001221,0.003447,Engineered aggregate count or presence indicator.
+wire_issue_count,feature,float32,standard,binary infrastructure / text tokens,51.6767,0.004879,0.007365,Engineered aggregate count or presence indicator.
+sidewalk_issue_count,feature,float32,standard,binary infrastructure / text tokens,12.5314,0.004793,0.00534,Engineered aggregate count or presence indicator.
+infra_issue_count,feature,float32,standard,binary infrastructure / text tokens,56.751,0.004814,0.005681,Engineered aggregate count or presence indicator.
+has_any_infra_issue,feature,int8,none,binary infrastructure / text tokens,1.9013,0.000787,0.005082,Engineered aggregate count or presence indicator.
+soil_lvl_ord,feature,int8,none,engineered / imputed numerical,1.0852,0.002653,0.004518,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+cen_year_is_2006,feature,int8,none,cen_year,1.1048,0.007518,0.025168,Survey year indicator (dataset has cen_year only; no timestamps).
+cen_year_is_missing,feature,int8,none,cen_year,3.5423,0.000137,0.000487,Survey year indicator (dataset has cen_year only; no timestamps).
+latitude,feature,float32,standard,engineered / imputed numerical,6.4883,0.046719,0.00949,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+longitude,feature,float32,standard,engineered / imputed numerical,9.6116,0.048678,0.01036,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+dist_nyc_centroid_km,feature,float32,standard,engineered / imputed numerical,4.5934,0.043707,0.009655,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+dist_borough_centroid_km,feature,float32,standard,engineered / imputed numerical,1.4729,0.028242,0.006334,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+dbh_borough_ratio,feature,float32,standard,engineered / imputed numerical,53.4621,0.015064,0.007624,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+spc_latin_token_count,feature,float32,standard,binary infrastructure / text tokens,4.3478,0.0205,0.155958,Engineered aggregate count or presence indicator.
+spc_common_token_count,feature,float32,standard,binary infrastructure / text tokens,2.4911,0.012305,0.069312,Engineered aggregate count or presence indicator.
+spc_is_cultivar,feature,int8,none,engineered / imputed numerical,2.7587,0.000143,0.000639,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+spc_latin_freq,feature,float32,standard,spc_latin,1.9909,0.041812,0.049414,Train-fitted normalized category frequency encoding.
+spc_genus_freq,feature,float32,standard,spc_genus,3.3929,0.04087,0.069619,Train-fitted normalized category frequency encoding.
+dbh_species_ratio,feature,float32,standard,engineered / imputed numerical,3.0988,0.046047,0.00671,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+spc_latin_grouped_idx,feature,int16,none,spc_latin / genus (Unknown Dead masked -> UNKNOWN),12.486,0.039791,0.129532,Documented LabelEncoder integer index for top-N + OTHER (tree models only).
+spc_genus_grouped_idx,feature,int16,none,spc_latin / genus (Unknown Dead masked -> UNKNOWN),14.486,0.038047,0.108587,Documented LabelEncoder integer index for top-N + OTHER (tree models only).
+zipcode_freq,feature,float32,standard,zipcode,2.7599,0.032134,0.008109,Train-fitted normalized category frequency encoding.
+nta_freq,feature,float32,standard,nta,2.39,0.030214,0.007911,Train-fitted normalized category frequency encoding.
+address_token_count,feature,float32,standard,binary infrastructure / text tokens,1.6205,0.005453,0.004834,Engineered aggregate count or presence indicator.
+address_has_number,feature,int8,none,engineered / imputed numerical,1.6433,0.000245,0.000383,"Domain-engineered spatial, diameter, borough-relative, or species feature."
+ohe_boroname_Bronx,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),5.0006,0.001021,0.005517,One-hot binary indicator for boroname_Bronx.
+ohe_boroname_Brooklyn,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),4.1579,0.000217,0.0062,One-hot binary indicator for boroname_Brooklyn.
+ohe_boroname_Manhattan,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),4.8163,0.002014,0.004175,One-hot binary indicator for boroname_Manhattan.
+ohe_boroname_Staten_Island,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),15.985,0.002502,0.008092,One-hot binary indicator for boroname_Staten_Island.
+ohe_tree_loc_Across,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0713,0.000366,0.003363,One-hot binary indicator for tree_loc_Across.
+ohe_tree_loc_Adjacent,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0189,0.000385,0.001491,One-hot binary indicator for tree_loc_Adjacent.
+ohe_tree_loc_Assigned,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0415,0.000102,0.001812,One-hot binary indicator for tree_loc_Assigned.
+ohe_tree_loc_Median,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.1828,0.000257,0.00376,One-hot binary indicator for tree_loc_Median.
+ohe_tree_loc_Rear,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0214,9.7e-05,0.00042,One-hot binary indicator for tree_loc_Rear.
+ohe_tree_loc_Side,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0887,0.000194,0.005727,One-hot binary indicator for tree_loc_Side.
+ohe_tree_loc_Side_Across,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0188,0.000125,0.000561,One-hot binary indicator for tree_loc_Side_Across.
+ohe_tree_loc_Side_Median,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0087,2.1e-05,2.2e-05,One-hot binary indicator for tree_loc_Side_Median.
+ohe_pit_type_Continuous_Pit,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.2653,0.000414,0.0044,One-hot binary indicator for pit_type_Continuous_Pit.
+ohe_pit_type_Lawn,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.833,0.001005,0.01167,One-hot binary indicator for pit_type_Lawn.
+ohe_pit_type_Unknown,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0012,0.0,0.0,One-hot binary indicator for pit_type_Unknown.
+ohe_trunk_dmg_Cavity,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.3039,0.007273,0.020831,One-hot binary indicator for trunk_dmg_Cavity.
+ohe_trunk_dmg_Torn_Bark,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.3558,0.001808,0.005117,One-hot binary indicator for trunk_dmg_Torn_Bark.
+ohe_address_street_type_avenue,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.4112,4.6e-05,0.008865,One-hot binary indicator for address_street_type_avenue.
+ohe_address_street_type_boulevard,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.1176,0.000257,0.002292,One-hot binary indicator for address_street_type_boulevard.
+ohe_address_street_type_drive,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0373,2.7e-05,0.000744,One-hot binary indicator for address_street_type_drive.
+ohe_address_street_type_other,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.1554,0.000305,0.00278,One-hot binary indicator for address_street_type_other.
+ohe_address_street_type_parkway,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.15,0.000308,0.001173,One-hot binary indicator for address_street_type_parkway.
+ohe_address_street_type_place,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.0778,2.7e-05,0.001475,One-hot binary indicator for address_street_type_place.
+ohe_address_street_type_road,feature,int8,none,OneHotEncoder (boroname/tree_loc/pit_type/trunk_dmg/address_street_type),1.1068,9.1e-05,0.003345,One-hot binary indicator for address_street_type_road.
+status,target,object,none,status,,,,Target health classification variable (excluded from X).
+status_ord,target,int8,none,status,,,,Target health classification variable (excluded from X).
+status_label_enc,target,int8,none,status,,,,Target health classification variable (excluded from X).
+split,split_indicator,object,none,"stratified_split(random_state=42, test_size=0.30)",,,,Deterministic train/test split indicator ('train' or 'test').
