@@ -27,6 +27,7 @@ NYC-Street-Tree-Health-Prediction/
 │   └── processed/                     # Untracked cleaned/transformed CSVs & feature_transformer.joblib
 ├── deployment/
 │   ├── app.py                         # FastAPI service (/health, /model-info, /predict)
+│   ├── dashboard.py                   # Streamlit deployment & monitoring dashboard
 │   ├── Dockerfile                     # Containerized API build
 │   └── requirements.txt               # Serving runtime dependencies
 ├── mlflow/
@@ -95,10 +96,13 @@ python -m src.evaluation.model_ab_testing
 python mlflow/model_registry.py
 ```
 
-### 3. Start Inference Service & MLflow UI
+### 3. Start Inference Service, Streamlit Dashboard & MLflow UI
 ```bash
 # FastAPI REST service
 python -m uvicorn deployment.app:app --host 0.0.0.0 --port 8000
+
+# Streamlit deployment & monitoring dashboard
+python -m streamlit run deployment/dashboard.py --server.port 8501
 
 # MLflow tracking & model registry UI
 python -m mlflow ui --backend-store-uri sqlite:///mlflow/mlflow.db --port 5000
