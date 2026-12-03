@@ -43,7 +43,8 @@ NYC-Street-Tree-Health-Prediction/
 │   ├── 04_feature_engineering.ipynb
 │   ├── 05_statistical_analysis.ipynb
 │   ├── 06_model_training.ipynb
-│   └── 07_model_comparison.ipynb
+│   ├── 07_model_comparison.ipynb
+│   └── 08_mlflow_and_deployment.ipynb
 ├── reports/
 │   ├── final_project_report.md        # Comprehensive 9-agent project report
 │   ├── sas_viya_environment_audit.md  # Local hardware/software & SAS Viya audit
