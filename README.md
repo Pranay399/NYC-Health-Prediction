@@ -18,7 +18,10 @@ End-to-end, leak-free data science, statistical inference, and MLOps platform pr
 
 ```text
 NYC-Street-Tree-Health-Prediction/
-├── .github/workflows/ci.yml           # GitHub Actions syntax + pytest CI
+├── .github/workflows/
+│   ├── ci.yml                         # GitHub Actions syntax + pytest CI
+│   └── cd.yml                         # Docker GHCR publish, bundle & deploy CD
+├── .dockerignore                      # Excludes large CSVs/local DBs from Docker context
 ├── data/
 │   ├── raw/                           # Untracked raw CSV (table_NYC_STREET_TREE_CENSUS_2005.csv)
 │   └── processed/                     # Untracked cleaned/transformed CSVs & feature_transformer.joblib

@@ -17,8 +17,13 @@ from fastapi.testclient import TestClient
 from xgboost import XGBClassifier
 
 import deployment.app as app_module
+from src.features.feature_engineering import TreeFeaturePipeline
+from src.preprocessing.preprocessing_pipeline import preprocess_tree_census
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LIVE_DB_PATH = PROJECT_ROOT / "mlflow" / "mlflow.db"
+LIVE_TRANSFORMER_PATH = PROJECT_ROOT / "data" / "processed" / "feature_transformer.joblib"
+HAS_LIVE_ARTIFACTS = LIVE_DB_PATH.is_file() and LIVE_TRANSFORMER_PATH.is_file()
 
 
 def _load_module(rel_path: str, module_alias: str) -> Any:
@@ -34,6 +39,140 @@ def _load_module(rel_path: str, module_alias: str) -> Any:
 
 mlflow_tracking = _load_module("mlflow/mlflow_tracking.py", "local_mlflow_tracking_test")
 model_registry = _load_module("mlflow/model_registry.py", "local_model_registry_test")
+
+
+def _build_ci_synthetic_app(tmp_dir: Path) -> Any:
+    """Create a self-contained FastAPI app + MLflow SQLite DB when gitignored binaries are absent."""
+    import joblib
+
+    rng = np.random.default_rng(42)
+    boroughs = ["Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island"]
+    tree_locs = ["Front", "Side", "Across", "Median", "Adjacent", "Rear", "Side/Across", "Assigned", "Side/Median"]
+    pit_types = ["Sidewalk Pit", "Lawn", "Continuous Pit"]
+    soil_lvls = ["Level", "Above", "Below"]
+    species = [
+        ("PYRUS CALLERYANA", "PEAR, CALLERY"),
+        ("PLATANUS ACERIFOLIA", "LONDON PLANETREE"),
+        ("ACER PLATANOIDES", "MAPLE, NORWAY"),
+        ("UNKNOWN", "UNKNOWN"),
+    ]
+    statuses = ["Dead", "Poor", "Excellent", "Good"]
+
+    rows: list[dict[str, Any]] = []
+    for i in range(60):
+        boro = boroughs[i % len(boroughs)]
+        spc_lat, spc_com = species[i % len(species)]
+        rows.append(
+            {
+                "OBJECTID": f"      {1000 + i}",
+                "cen_year": 2005 if i % 2 == 0 else 2006,
+                "tree_dbh": float(2 + (i % 30)),
+                "address": f"{100 + i} MAIN ST",
+                "tree_loc": tree_locs[i % len(tree_locs)],
+                "pit_type": pit_types[i % len(pit_types)],
+                "soil_lvl": soil_lvls[i % len(soil_lvls)],
+                "status": statuses[i % len(statuses)],
+                "spc_latin": spc_lat,
+                "spc_common": spc_com,
+                "trunk_dmg": np.nan if i % 2 == 0 else "Cavity",
+                "zipcode": 11219,
+                "zip_city": boro,
+                "cb_num": 312,
+                "borocode": (i % 5) + 1,
+                "boroname": boro,
+                "cncldist": 44,
+                "st_assem": 48,
+                "st_senate": 17,
+                "nta": "BK88",
+                "nta_name": "Borough Park",
+                "boro_ct": "3021600",
+                "state": "New York",
+                "latitude": 40.63265 + (i % 5) * 0.01,
+                "longitude": -74.00024 + (i % 5) * 0.01,
+                "x_sp": 984182,
+                "y_sp": 169769,
+                "objectid_1": i,
+                "census tract": "216",
+                "bin": "3140038",
+                "bbl": "3056890063",
+                "Location 1": "(40.63265, -74.00024)",
+                "vert_other": "No",
+                "vert_pgrd": "No",
+                "vert_tgrd": "No",
+                "vert_wall": "No",
+                "horz_blck": "No",
+                "horz_grate": "No",
+                "horz_plant": "Yes" if i % 2 == 0 else "No",
+                "horz_other": "No",
+                "sidw_crack": "No",
+                "sidw_raise": "No",
+                "wire_htap": "No",
+                "wire_prime": "Yes" if i % 3 == 0 else "No",
+                "wire_2nd": "No",
+                "wire_other": "No",
+                "inf_canopy": "No",
+                "inf_guard": "No",
+                "inf_wires": "No",
+                "inf_paving": "No",
+                "inf_outlet": "No",
+                "inf_shoes": "No",
+                "inf_lights": "No",
+                "inf_other": "No",
+            }
+        )
+
+    raw_df = pd.DataFrame(rows)
+    clean_df, _ = preprocess_tree_census(raw_df)
+    pipeline = TreeFeaturePipeline().fit(clean_df)
+    transformed = pipeline.transform(clean_df)
+    feat_cols = list(pipeline.feature_names_out_)
+
+    transformer_path = tmp_dir / "feature_transformer.joblib"
+    joblib.dump(pipeline, transformer_path)
+
+    X_train = transformed[feat_cols].to_numpy(dtype=np.float32)
+    y_train = np.tile(np.arange(4, dtype=np.int32), len(transformed) // 4 + 1)[: len(transformed)]
+    tiny_xgb = XGBClassifier(n_estimators=3, max_depth=2, random_state=42, n_jobs=1)
+    tiny_xgb.fit(X_train, y_train)
+
+    best_pkl = tmp_dir / "best_model.pkl"
+    joblib.dump(tiny_xgb, best_pkl)
+
+    meta_src = json.loads((PROJECT_ROOT / "models" / "model_metadata.json").read_text(encoding="utf-8"))
+    meta_src["feature_names"] = feat_cols
+    meta_src["n_features"] = len(feat_cols)
+    meta_path = tmp_dir / "model_metadata.json"
+    meta_path.write_text(json.dumps(meta_src), encoding="utf-8")
+
+    db_path = tmp_dir / "ci_mlflow.db"
+    summary = mlflow_tracking.log_candidate_models_to_mlflow(
+        db_path=db_path,
+        artifact_dir=tmp_dir / "mlartifacts",
+        metadata_path=meta_path,
+        comparison_csv_path=PROJECT_ROOT / "reports" / "model_comparison.csv",
+        best_model_path=best_pkl,
+        second_best_model_path=tmp_dir / "missing_second.pkl",
+        viz_dir=tmp_dir / "no_viz",
+    )
+    model_registry.register_winning_model(
+        run_id=summary["best_run"]["run_id"],
+        model_uri=summary["best_run"]["model_uri"],
+        registered_model_name=model_registry.DEFAULT_REGISTERED_MODEL_NAME,
+        db_path=db_path,
+    )
+    return app_module.create_app(
+        db_path=db_path,
+        transformer_path=transformer_path,
+        metadata_path=meta_path,
+    )
+
+
+@pytest.fixture(scope="module")
+def serving_app(tmp_path_factory: pytest.TempPathFactory) -> Any:
+    """Return the live FastAPI app when local artifacts exist, or a synthetic CI app."""
+    if HAS_LIVE_ARTIFACTS:
+        return app_module.app
+    return _build_ci_synthetic_app(tmp_path_factory.mktemp("ci_serving"))
 
 
 def _valid_tree_payload(**overrides: Any) -> dict[str, Any]:
@@ -58,9 +197,13 @@ def _valid_tree_payload(**overrides: Any) -> dict[str, Any]:
     return payload
 
 
+@pytest.mark.skipif(
+    not HAS_LIVE_ARTIFACTS,
+    reason="Live mlflow/mlflow.db and feature_transformer.joblib are gitignored in clean CI checkouts",
+)
 def test_populated_mlflow_tracking_and_registry_end_to_end() -> None:
     """Verify live mlflow/mlflow.db holds all 5 runs and registered XGBClassifier v1."""
-    db_path = PROJECT_ROOT / "mlflow" / "mlflow.db"
+    db_path = LIVE_DB_PATH
     assert db_path.is_file(), "mlflow/mlflow.db must exist after running model_registry.py"
 
     import mlflow
@@ -163,9 +306,9 @@ def test_isolated_mlflow_tracking_and_registration_cycle(tmp_path: Path) -> None
     gc.collect()
 
 
-def test_fastapi_health_and_model_info() -> None:
-    """Verify GET /health and GET /model-info return live registered model metadata."""
-    with TestClient(app_module.app) as client:
+def test_fastapi_health_and_model_info(serving_app: Any) -> None:
+    """Verify GET /health and GET /model-info return registered model metadata."""
+    with TestClient(serving_app) as client:
         health_resp = client.get("/health")
         assert health_resp.status_code == 200
         health_data = health_resp.json()
@@ -175,15 +318,18 @@ def test_fastapi_health_and_model_info() -> None:
         assert health_data["registered_model_name"] == "nyc-street-tree-health-xgb"
         assert health_data["model_version"] == "1"
         assert health_data["model_alias"] == "champion"
-        assert health_data["feature_count"] == 76
+        if HAS_LIVE_ARTIFACTS:
+            assert health_data["feature_count"] == 76
+        else:
+            assert health_data["feature_count"] > 0
 
         info_resp = client.get("/model-info")
         assert info_resp.status_code == 200
         info_data = info_resp.json()
         assert info_data["registered_model_name"] == "nyc-street-tree-health-xgb"
         assert info_data["model_version"] == "1"
-        assert info_data["n_features"] == 76
-        assert len(info_data["feature_names"]) == 76
+        assert info_data["n_features"] == health_data["feature_count"]
+        assert len(info_data["feature_names"]) == health_data["feature_count"]
         assert info_data["class_mapping"] == {
             "0": "Dead",
             "1": "Excellent",
@@ -193,10 +339,10 @@ def test_fastapi_health_and_model_info() -> None:
         assert info_data["test_metrics"]["macro_f1"] == pytest.approx(0.529753, abs=1e-5)
 
 
-def test_fastapi_predict_valid_and_reproducible() -> None:
+def test_fastapi_predict_valid_and_reproducible(serving_app: Any) -> None:
     """Verify valid prediction payload, class probabilities, timestamp, and reproducibility."""
     payload = _valid_tree_payload()
-    with TestClient(app_module.app) as client:
+    with TestClient(serving_app) as client:
         r1 = client.post("/predict", json=payload)
         r2 = client.post("/predict", json=payload)
 
@@ -225,7 +371,7 @@ def test_fastapi_predict_valid_and_reproducible() -> None:
     assert d1["model_version"] == d2["model_version"]
 
 
-def test_fastapi_unknown_dead_masking_parity() -> None:
+def test_fastapi_unknown_dead_masking_parity(serving_app: Any) -> None:
     """Verify 'Unknown Dead' is masked to 'UNKNOWN' identically to training."""
     p_unknown_dead = _valid_tree_payload(
         spc_latin="Unknown Dead",
@@ -235,7 +381,7 @@ def test_fastapi_unknown_dead_masking_parity() -> None:
         spc_latin="UNKNOWN",
         spc_common="UNKNOWN",
     )
-    with TestClient(app_module.app) as client:
+    with TestClient(serving_app) as client:
         r_ud = client.post("/predict", json=p_unknown_dead)
         r_uk = client.post("/predict", json=p_unknown)
 
@@ -272,9 +418,9 @@ def test_fastapi_unknown_dead_masking_parity() -> None:
         _valid_tree_payload(unexpected_field="boom"),
     ],
 )
-def test_fastapi_predict_validation_errors_422(bad_payload: dict[str, Any]) -> None:
+def test_fastapi_predict_validation_errors_422(serving_app: Any, bad_payload: dict[str, Any]) -> None:
     """Verify missing required inputs, invalid categories, and boundary violations return 422."""
-    with TestClient(app_module.app) as client:
+    with TestClient(serving_app) as client:
         resp = client.post("/predict", json=bad_payload)
     assert resp.status_code == 422
 

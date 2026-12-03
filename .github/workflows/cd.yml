@@ -1,0 +1,146 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main, master]
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment label"
+        required: false
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository_owner }}/nyc-street-tree-health-api
+
+jobs:
+  build-and-push-container:
+    name: Build, Smoke-Test & Push Docker Image
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    outputs:
+      image_uri: ${{ steps.meta.outputs.tags }}
+      image_digest: ${{ steps.push.outputs.digest }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Normalize lowercase image repository name
+        id: repo
+        run: |
+          LOWER_IMAGE=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
+          echo "image=${LOWER_IMAGE}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata (tags & labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.repo.outputs.image }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-
+            type=semver,pattern={{version}}
+
+      - name: Build local Docker image for smoke testing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deployment/Dockerfile
+          load: true
+          push: false
+          tags: nyc-tree-health-api:ci-smoke
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke-test FastAPI container runtime
+        run: |
+          docker run --rm nyc-tree-health-api:ci-smoke \
+            python -c "import deployment.app as m; assert m.app.title == 'NYC Street Tree Health Prediction API'; print('Container smoke check OK')"
+
+      - name: Build and push Docker image to GHCR
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deployment/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+
+  package-deployment-bundle:
+    name: Package Deployment Bundle Artifact
+    needs: build-and-push-container
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Assemble release bundle
+        run: |
+          mkdir -p dist/bundle
+          cp -r deployment mlflow src dist/bundle/
+          mkdir -p dist/bundle/models dist/bundle/reports
+          cp models/model_metadata.json dist/bundle/models/
+          cp reports/deployment_guide.md dist/bundle/reports/
+          cp requirements.txt README.md dist/bundle/
+
+      - name: Upload deployment bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyc-tree-health-deployment-bundle
+          path: dist/bundle/
+          retention-days: 30
+
+  trigger-remote-deployment:
+    name: Trigger Target Deployment Webhook (Optional)
+    needs: [build-and-push-container, package-deployment-bundle]
+    runs-on: ubuntu-latest
+    if: ${{ secrets.DEPLOY_WEBHOOK_URL != '' }}
+
+    steps:
+      - name: Notify external deployment target (SAS / Cloud)
+        env:
+          DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+          DEPLOY_WEBHOOK_TOKEN: ${{ secrets.DEPLOY_WEBHOOK_TOKEN }}
+          IMAGE_TAGS: ${{ needs.build-and-push-container.outputs.image_uri }}
+          IMAGE_DIGEST: ${{ needs.build-and-push-container.outputs.image_digest }}
+          TARGET_ENV: ${{ github.event.inputs.environment || 'staging' }}
+        run: |
+          curl -fsSL -X POST "$DEPLOY_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $DEPLOY_WEBHOOK_TOKEN" \
+            -d "{\"repository\":\"${{ github.repository }}\",\"sha\":\"${{ github.event.workflow_run.head_sha || github.sha }}\",\"environment\":\"$TARGET_ENV\",\"digest\":\"$IMAGE_DIGEST\"}"

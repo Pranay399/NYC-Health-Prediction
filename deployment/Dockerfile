@@ -22,15 +22,18 @@ COPY deployment/requirements.txt /app/deployment/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r /app/deployment/requirements.txt
 
-# Copy serving code, shared preprocessing/feature modules, and persisted artifacts
+# Copy serving code, shared preprocessing/feature modules, and persisted metadata
+# (.dockerignore excludes large CSVs/local MLflow DBs; mount feature_transformer.joblib
+# and mlflow/mlflow.db + mlflow/mlartifacts at runtime when building in clean CI)
 COPY src /app/src
 COPY mlflow /app/mlflow
 COPY deployment /app/deployment
 COPY models/model_metadata.json /app/models/model_metadata.json
-COPY data/processed/feature_transformer.joblib /app/data/processed/feature_transformer.joblib
+COPY data/processed/ /app/data/processed/
 
-# Non-root runtime user
-RUN useradd --create-home --shell /bin/bash appuser && \
+# Ensure runtime artifact directories exist for volume mounts and set non-root user
+RUN mkdir -p /app/data/processed /app/mlflow/mlartifacts && \
+    useradd --create-home --shell /bin/bash appuser && \
     chown -R appuser:appuser /app
 USER appuser
 
